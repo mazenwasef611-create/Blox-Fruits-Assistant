@@ -289,18 +289,18 @@ class MainActivity : Activity() {
                 "green"->intArrayOf(Color.rgb(16,68,78),Color.rgb(79,157,139),Color.rgb(157,205,160))
                 "graveyard"->intArrayOf(Color.rgb(29,39,70),Color.rgb(101,102,139),Color.rgb(177,171,191))
                 "forgotten"->intArrayOf(Color.rgb(14,70,91),Color.rgb(63,157,157),Color.rgb(164,211,188))
-                "third","port","castle"->intArrayOf(Color.rgb(35,40,104),Color.rgb(119,102,177),Color.rgb(202,174,214))
+                "third","castle"->intArrayOf(Color.rgb(35,40,104),Color.rgb(119,102,177),Color.rgb(202,174,214))
                 "jungle","greattree"->intArrayOf(Color.rgb(18,72,69),Color.rgb(66,139,102),Color.rgb(166,194,128))
                 "desert","magma"->intArrayOf(Color.rgb(88,48,37),Color.rgb(191,105,61),Color.rgb(239,184,112))
                 "frozen"->intArrayOf(Color.rgb(38,73,116),Color.rgb(126,185,221),Color.rgb(222,239,247))
-                "marine","port"->intArrayOf(Color.rgb(26,60,102),Color.rgb(87,145,190),Color.rgb(182,209,229))
+                "marine","port","hub"->intArrayOf(Color.rgb(26,60,102),Color.rgb(87,145,190),Color.rgb(182,209,229))
                 "sky","skyupper"->intArrayOf(Color.rgb(55,77,145),Color.rgb(144,173,224),Color.rgb(225,226,246))
                 "submerged","underwater"->intArrayOf(Color.rgb(9,57,93),Color.rgb(27,135,158),Color.rgb(112,206,199))
-                "hub","mirage"->intArrayOf(Color.rgb(26,60,102),Color.rgb(87,145,190),Color.rgb(182,209,229))
+                "mirage"->intArrayOf(Color.rgb(26,60,102),Color.rgb(87,145,190),Color.rgb(182,209,229))
                 "prison","haunted"->intArrayOf(Color.rgb(30,34,58),Color.rgb(91,94,124),Color.rgb(174,171,184))
                 "colosseum"->intArrayOf(Color.rgb(91,56,49),Color.rgb(184,126,88),Color.rgb(235,195,142))
-                "underwater"->intArrayOf(Color.rgb(9,57,93),Color.rgb(27,135,158),Color.rgb(112,206,199))
                 "hydra","turtle","tiki"->intArrayOf(Color.rgb(13,67,78),Color.rgb(53,143,127),Color.rgb(159,204,157))
+                "fountain"->intArrayOf(Color.rgb(23,77,115),Color.rgb(62,159,190),Color.rgb(170,221,226))
                 "treats"->intArrayOf(Color.rgb(88,50,100),Color.rgb(192,113,157),Color.rgb(247,198,176))
                 "starter","pirate"->intArrayOf(Color.rgb(28,73,108),Color.rgb(89,157,183),Color.rgb(190,218,208))
                 else->intArrayOf(Color.rgb(23,57,100),Color.rgb(82,143,186),Color.rgb(183,213,225))
@@ -394,6 +394,17 @@ class MainActivity : Activity() {
                     oval(c,Color.rgb(36,146,166),250f,66f,310f,118f)
                     rect(c,Color.rgb(81,132,126),140f,86f,218f,134f)
                     for(x in listOf(80f,115f,250f,285f)){rect(c,Color.rgb(40,153,130),x,112f,x+5f,158f)}
+                }
+                "fountain"->{
+                    rect(c,Color.rgb(112,137,151),100f,83f,260f,135f)
+                    poly(c,Color.rgb(75,97,112),91f,85f,180f,43f,269f,85f)
+                    rect(c,Color.rgb(31,118,156),0f,128f,360f,176f)
+                    oval(c,Color.rgb(123,207,222),135f,118f,225f,145f)
+                }
+                "mirage"->{
+                    poly(c,Color.rgb(118,151,170),65f,129f,180f,54f,295f,129f)
+                    poly(c,Color.rgb(196,224,232),180f,54f,160f,91f,180f,83f,201f,91f)
+                    oval(c,Color.argb(100,225,245,255),115f,62f,245f,120f)
                 }
                 "treats"->{
                     rect(c,Color.rgb(208,135,154),116f,84f,244f,132f)
