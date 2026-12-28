@@ -115,7 +115,7 @@ class MainActivity : Activity() {
         root.addView(rec)
         root.addView(space(20))
 
-        root.addView(section("DAILY CHECKLIST", "قائمة جلسة اللعب"))
+        root.addView(section("DAILY CHECKLIST", "قائمة جلسة اللعب").apply { tag = "daily_checklist_section" })
         val checklist = card(panel, 18)
         checklist.addView(label("علّم على الخطوات التي أنهيتها بنفسك.", 12f, muted))
         checklist.addView(checkRow("goal_1", "تنفيذ المهمة المناسبة", "ابدأ بالمهمة المقترحة وتأكد من شروطها داخل اللعبة."))
@@ -136,6 +136,11 @@ class MainActivity : Activity() {
             loadProfile()
             render()
             Toast.makeText(this, "تم تحديث بيانات التوصية", Toast.LENGTH_SHORT).show()
+        })
+        quick.addView(actionButton("تعديل ملف اللاعب", false) { editProfile() })
+        quick.addView(actionButton("فتح قائمة المهام", false) {
+            val target = root.findViewWithTag<View>("daily_checklist_section")
+            if (target != null) scroll.post { scroll.smoothScrollTo(0, target.top) }
         })
         root.addView(quick)
         root.addView(space(16))
