@@ -117,7 +117,35 @@ class MainActivity : Activity() {
 
         root.addView(section("ISLAND GALLERY", "دليل الجزر بالصور"))
         val gallery = card(panel, 18)
-        gallery.addView(label("اختَر الجزيرة لمعاينة شكلها ومكانها ضمن البحر الثاني.", 12f, muted))
+        gallery.addView(label("العالم الأول • FIRST SEA", 13f, cyan, true))
+        gallery.addView(label("جزر البداية حتى المستوى 700", 11f, muted))
+        gallery.addView(islandRow(
+            Triple("Starter Island", "1–10", "starter"),
+            Triple("Jungle", "10–30", "jungle")
+        ))
+        gallery.addView(islandRow(
+            Triple("Pirate Village", "30–60", "pirate"),
+            Triple("Desert", "60–90", "desert")
+        ))
+        gallery.addView(islandRow(
+            Triple("Frozen Village", "90–120", "frozen"),
+            Triple("Marine Fortress", "120–150", "marine")
+        ))
+        gallery.addView(islandRow(
+            Triple("Skylands", "150–200", "sky"),
+            Triple("Prison", "190–250", "prison")
+        ))
+        gallery.addView(islandRow(
+            Triple("Colosseum", "225–300", "colosseum"),
+            Triple("Magma Village", "300–375", "magma")
+        ))
+        gallery.addView(islandRow(
+            Triple("Underwater City", "375–450", "underwater"),
+            Triple("Fountain City", "625–700", "fountain")
+        ))
+        gallery.addView(space(12))
+        gallery.addView(label("العالم الثاني • SECOND SEA", 13f, cyan, true))
+        gallery.addView(label("جزر البحر الثاني", 11f, muted))
         gallery.addView(islandRow(
             Triple("Kingdom of Rose", "700–875", "rose"),
             Triple("Green Zone", "875–950", "green")
@@ -133,6 +161,25 @@ class MainActivity : Activity() {
         gallery.addView(islandRow(
             Triple("Ice Castle", "1350–1425", "ice"),
             Triple("Forgotten Island", "1425–1500", "forgotten")
+        ))
+        gallery.addView(space(12))
+        gallery.addView(label("العالم الثالث • THIRD SEA", 13f, cyan, true))
+        gallery.addView(label("جزر البحر الثالث حتى نهاية التقدم", 11f, muted))
+        gallery.addView(islandRow(
+            Triple("Port Town", "1500–1575", "port"),
+            Triple("Hydra Island", "1575–1700", "hydra")
+        ))
+        gallery.addView(islandRow(
+            Triple("Great Tree", "1700–1775", "greattree"),
+            Triple("Floating Turtle", "1775–1975", "turtle")
+        ))
+        gallery.addView(islandRow(
+            Triple("Haunted Castle", "1975–2075", "haunted"),
+            Triple("Sea of Treats", "2075–2450", "treats")
+        ))
+        gallery.addView(islandRow(
+            Triple("Tiki Outpost", "2450–2600", "tiki"),
+            Triple("Castle on the Sea", "مركز آمن", "castle")
         ))
         root.addView(gallery)
         root.addView(space(20))
@@ -234,7 +281,18 @@ class MainActivity : Activity() {
                 "green"->intArrayOf(Color.rgb(16,68,78),Color.rgb(79,157,139),Color.rgb(157,205,160))
                 "graveyard"->intArrayOf(Color.rgb(29,39,70),Color.rgb(101,102,139),Color.rgb(177,171,191))
                 "forgotten"->intArrayOf(Color.rgb(14,70,91),Color.rgb(63,157,157),Color.rgb(164,211,188))
-                "third"->intArrayOf(Color.rgb(35,40,104),Color.rgb(119,102,177),Color.rgb(202,174,214))
+                "third","port","castle"->intArrayOf(Color.rgb(35,40,104),Color.rgb(119,102,177),Color.rgb(202,174,214))
+                "jungle","greattree"->intArrayOf(Color.rgb(18,72,69),Color.rgb(66,139,102),Color.rgb(166,194,128))
+                "desert","magma"->intArrayOf(Color.rgb(88,48,37),Color.rgb(191,105,61),Color.rgb(239,184,112))
+                "frozen"->intArrayOf(Color.rgb(38,73,116),Color.rgb(126,185,221),Color.rgb(222,239,247))
+                "marine","port"->intArrayOf(Color.rgb(26,60,102),Color.rgb(87,145,190),Color.rgb(182,209,229))
+                "sky"->intArrayOf(Color.rgb(55,77,145),Color.rgb(144,173,224),Color.rgb(225,226,246))
+                "prison","haunted"->intArrayOf(Color.rgb(30,34,58),Color.rgb(91,94,124),Color.rgb(174,171,184))
+                "colosseum"->intArrayOf(Color.rgb(91,56,49),Color.rgb(184,126,88),Color.rgb(235,195,142))
+                "underwater"->intArrayOf(Color.rgb(9,57,93),Color.rgb(27,135,158),Color.rgb(112,206,199))
+                "hydra","turtle","tiki"->intArrayOf(Color.rgb(13,67,78),Color.rgb(53,143,127),Color.rgb(159,204,157))
+                "treats"->intArrayOf(Color.rgb(88,50,100),Color.rgb(192,113,157),Color.rgb(247,198,176))
+                "starter","pirate"->intArrayOf(Color.rgb(28,73,108),Color.rgb(89,157,183),Color.rgb(190,218,208))
                 else->intArrayOf(Color.rgb(23,57,100),Color.rgb(82,143,186),Color.rgb(183,213,225))
             }
             p.shader=LinearGradient(0f,0f,0f,176f,palette[0],palette[1],Shader.TileMode.CLAMP);c.drawRect(0f,0f,360f,176f,p);p.shader=null
@@ -283,6 +341,60 @@ class MainActivity : Activity() {
                     poly(c,Color.rgb(73,58,119),183f,127f,252f,43f,325f,127f)
                     rect(c,Color.rgb(185,157,201),151f,80f,209f,130f)
                     poly(c,Color.rgb(219,194,219),141f,82f,180f,53f,219f,82f)
+                }
+                "jungle","greattree","turtle","hydra"->{
+                    rect(c,Color.rgb(105,75,49),173f,72f,187f,139f)
+                    for(x in listOf(55f,105f,245f,300f)){rect(c,Color.rgb(101,69,44),x,73f,x+9f,139f);oval(c,Color.rgb(33,125,75),x-24f,39f,x+34f,100f);oval(c,Color.rgb(51,153,88),x-18f,26f,x+38f,89f)}
+                    poly(c,Color.rgb(104,87,61),125f,128f,180f,62f,238f,128f)
+                }
+                "desert","magma"->{
+                    poly(c,Color.rgb(190,130,76),25f,131f,110f,73f,175f,131f)
+                    poly(c,Color.rgb(164,100,61),185f,131f,264f,56f,338f,131f)
+                    rect(c,Color.rgb(119,69,48),147f,91f,213f,133f)
+                    if(kind=="magma"){oval(c,Color.rgb(255,104,40),75f,111f,130f,144f);oval(c,Color.rgb(255,173,57),87f,117f,118f,136f)}
+                }
+                "frozen"->{
+                    poly(c,Color.rgb(113,161,188),35f,128f,115f,48f,190f,128f)
+                    poly(c,Color.rgb(207,235,246),115f,48f,99f,76f,119f,68f,138f,82f)
+                    rect(c,Color.rgb(110,84,70),210f,91f,257f,135f)
+                }
+                "marine","port","castle"->{
+                    rect(c,Color.rgb(129,115,105),116f,76f,244f,133f)
+                    poly(c,Color.rgb(89,82,88),101f,78f,180f,34f,259f,78f)
+                    rect(c,Color.rgb(223,194,143),171f,98f,190f,133f)
+                    for(x in listOf(128f,225f)){rect(c,Color.rgb(79,91,108),x,91f,x+18f,112f)}
+                }
+                "sky"->{
+                    poly(c,Color.rgb(193,190,175),30f,130f,180f,68f,330f,130f)
+                    oval(c,Color.rgb(229,232,245),135f,46f,225f,104f)
+                    rect(c,Color.rgb(190,176,145),155f,93f,205f,129f)
+                }
+                "prison","haunted"->{
+                    rect(c,Color.rgb(72,73,91),92f,73f,268f,137f)
+                    for(x in listOf(116f,151f,186f,221f)){rect(c,Color.rgb(31,39,57),x,87f,x+13f,119f)}
+                    poly(c,Color.rgb(52,57,77),78f,74f,180f,32f,282f,74f)
+                }
+                "colosseum"->{
+                    oval(c,Color.rgb(160,111,77),87f,57f,273f,143f)
+                    oval(c,Color.rgb(77,60,56),112f,75f,248f,130f)
+                    for(x in listOf(112f,145f,178f,211f,244f)){rect(c,Color.rgb(212,170,118),x,83f,x+8f,118f)}
+                }
+                "underwater"->{
+                    oval(c,Color.rgb(26,115,145),65f,55f,130f,110f)
+                    oval(c,Color.rgb(36,146,166),250f,66f,310f,118f)
+                    rect(c,Color.rgb(81,132,126),140f,86f,218f,134f)
+                    for(x in listOf(80f,115f,250f,285f)){rect(c,Color.rgb(40,153,130),x,112f,x+5f,158f)}
+                }
+                "treats"->{
+                    rect(c,Color.rgb(208,135,154),116f,84f,244f,132f)
+                    poly(c,Color.rgb(246,201,164),105f,86f,180f,43f,255f,86f)
+                    oval(c,Color.rgb(255,217,130),152f,91f,207f,122f)
+                }
+                "starter","pirate"->{
+                    rect(c,Color.rgb(151,111,78),137f,76f,223f,130f)
+                    poly(c,Color.rgb(106,63,56),126f,78f,180f,42f,234f,78f)
+                    rect(c,Color.rgb(237,198,135),170f,94f,190f,130f)
+                    for(x in listOf(55f,302f)){rect(c,Color.rgb(105,70,43),x,78f,x+7f,134f);oval(c,Color.rgb(38,126,78),x-21f,49f,x+29f,101f)}
                 }
                 else->{
                     rect(c,Color.rgb(167,126,88),137f,76f,223f,130f)
