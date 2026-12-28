@@ -4,6 +4,11 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.LinearGradient
+import android.graphics.Shader
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
@@ -68,7 +73,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
         }
         val brand = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0, -2, 1f) }
-        brand.addView(label("B F   /   COMPANION", 11f, cyan, true))
+        brand.addView(brandChip())
         brand.addView(label("Blox Fruits", 30f, white, true))
         brand.addView(label("مساعدك الذكي للتقدم", 13f, muted))
         top.addView(brand)
@@ -92,13 +97,17 @@ class MainActivity : Activity() {
         root.addView(section("SMART GRINDING", "خطة التدريب الذكية"))
         val recData = recommendation()
         val rec = card(panel, 18)
-        rec.addView(label("اقتراح حسب ملفك الحالي", 11f, green, true))
-        rec.addView(label(recData.first, 23f, white, true))
-        rec.addView(label(recData.second, 15f, cyan, true))
-        rec.addView(space(7))
-        rec.addView(label(recData.third, 13f, muted))
+        rec.addView(label("أفضل مكان تبدأ منه حسب مستواك", 11f, green, true))
+        rec.addView(IslandArtView(this, recData.art))
         rec.addView(space(10))
-        rec.addView(label(recData.fourth, 10f, purple, true))
+        rec.addView(label(recData.island, 23f, white, true))
+        rec.addView(label("المهمة: " + recData.quest, 16f, cyan, true))
+        rec.addView(label("المستوى: " + recData.levelRange, 12f, purple, true))
+        rec.addView(space(7))
+        rec.addView(label(recData.detail, 13f, muted))
+        rec.addView(space(8))
+        rec.addView(label("📍 " + recData.direction, 12f, white, true))
+        rec.addView(label("الصورة رسم توضيحي للجزيرة وليست لقطة فعلية من اللعبة.", 10f, muted))
         root.addView(rec)
         root.addView(space(20))
 
@@ -132,27 +141,91 @@ class MainActivity : Activity() {
         note.addView(label("التطبيق Companion معلوماتي: لا يغيّر Roblox، ولا ينفّذ اللعب تلقائيًا، ولا يقرأ ذاكرة اللعبة. قد تتغير المهام بعد تحديثات اللعبة؛ تحقق دائمًا من لوحة المهام داخلها.", 12f, Color.rgb(231, 211, 184)))
         root.addView(note)
         root.addView(space(20))
-        root.addView(label("BLOX FRUITS ASSISTANT  •  VERSION 1.3", 10f, muted, true).apply { gravity = Gravity.CENTER })
+        root.addView(label("BLOX FRUITS ASSISTANT  •  VERSION 1.5", 10f, muted, true).apply { gravity = Gravity.CENTER })
         setContentView(scroll)
     }
 
-    private fun recommendation(): Quad {
-        if (sea == "Second Sea") {
-            return when (level) {
-                in 700..724 -> Quad("Kingdom of Rose", "Raiders  •  Level 700", "مهمة ضمن نطاق مستواك المسجل. تأكد من ظهورها ومتطلباتها في لوحة المهام.", "NEXT CHECK  •  MERCENARY AT 725")
-                in 725..774 -> Quad("Kingdom of Rose", "Mercenary  •  Level 725", "اقتراح مبدئي حسب المستوى؛ راجع لوحة المهام داخل اللعبة قبل الانتقال.", "CURRENT RANGE  •  725–774")
-                in 775..799 -> Quad("Kingdom of Rose", "Swan Pirates  •  Level 775", "اقتراح مبدئي لهذا النطاق. تحقق من المتطلبات داخل اللعبة.", "NEXT CHECK  •  LEVEL 800")
-                in 800..874 -> Quad("Kingdom of Rose", "Factory Staff  •  Level 800", "اقتراح مبدئي حسب المستوى المسجل؛ قد تختلف أفضلية التدريب حسب تقدمك.", "CURRENT RANGE  •  800–874")
-                in 875..899 -> Quad("Kingdom of Rose", "Marine Lieutenant  •  Level 875", "تحقق من لوحة المهام وموقع المهمة قبل بدء التدريب.", "CURRENT RANGE  •  875–899")
-                in 900..949 -> Quad("Kingdom of Rose", "Marine Captain  •  Level 900", "اقتراح مبدئي حسب المستوى؛ تحقق من توافر المهمة.", "CURRENT RANGE  •  900–949")
-                in 950..2600 -> Quad("Graveyard", "Zombie  •  Level 950", "راجع لوحة المهام للتأكد من المتطلبات الحالية ومدى ملاءمة المهمة.", "CURRENT ROUTE")
-                else -> Quad("Second Sea", "راجع لوحة المهام", "المستوى المسجل خارج نطاق التوصيات المضمنة حاليًا.", "PROFILE CHECK")
-            }
+    private fun recommendation(): Route {
+        if (sea == "Second Sea") return when (level) {
+            in 700..724 -> Route("Kingdom of Rose","Raiders","700–724","مهمة البداية في البحر الثاني؛ تحقق من لوحة المهام.","جزيرة البداية في البحر الثاني.","rose")
+            in 725..774 -> Route("Kingdom of Rose","Mercenaries","725–774","انتقل لهذه المهمة إذا كانت متاحة عند مستواك.","في نفس الجزيرة؛ اتبع علامة المهمة.","rose")
+            in 775..799 -> Route("Kingdom of Rose","Swan Pirates","775–799","مهمة مناسبة لهذا النطاق وفق جداول المهام المنشورة.","اتجه إلى منطقة Swan Pirates في الجزيرة.","rose")
+            in 800..874 -> Route("Kingdom of Rose","Factory Staff","800–874","تأكد من فتح المهمة في لوحة المهام.","اتجه إلى منطقة المصنع في الجزيرة.","rose")
+            in 875..899 -> Route("Green Zone","Marine Lieutenants","875–899","ابدأ بهذه المهمة إذا كانت متاحة.","من Kingdom of Rose اتجه شمالًا/شمال غرب عبر الجسر.","green")
+            in 900..949 -> Route("Green Zone","Marine Captains","900–949","تحقق من المستوى المطلوب داخل اللعبة.","شمال غرب Kingdom of Rose.","green")
+            in 950..974 -> Route("Graveyard","Zombies","950–974","هذه أول مهمة في نطاق Graveyard.","من Kingdom of Rose اتجه غربًا.","graveyard")
+            in 975..999 -> Route("Graveyard","Vampires","975–999","انتقل لهذه المهمة إذا كانت ظاهرة.","في جزيرة Graveyard غرب Kingdom of Rose.","graveyard")
+            in 1000..1049 -> Route("Snow Mountain","Snow Troopers","1000–1049","ابدأ بمهمة Snow Troopers إذا كانت متاحة.","من Kingdom of Rose اتجه شمال شرق.","snow")
+            in 1050..1099 -> Route("Snow Mountain","Winter Warriors","1050–1099","المرحلة التالية في Snow Mountain.","اتبع علامة المهمة أعلى الجبل.","snow")
+            in 1100..1124 -> Route("Hot and Cold","Lab Subordinates","1100–1124","تحقق من لوحة المهام قبل البدء.","شمال غرب Green Zone.","hotcold")
+            in 1125..1174 -> Route("Hot and Cold","Horned Warriors","1125–1174","مهمة هذا النطاق في الجزء البارد.","الجزء البارد من Hot and Cold.","hotcold")
+            in 1175..1199 -> Route("Hot and Cold","Magma Ninjas","1175–1199","المهمة التالية في المنطقة البركانية.","الجزء البركاني من Hot and Cold.","hotcold")
+            in 1200..1249 -> Route("Hot and Cold","Lava Pirates","1200–1249","تأكد من ظهور المهمة في اللوحة.","الجزء البركاني من Hot and Cold.","hotcold")
+            in 1250..1274 -> Route("Cursed Ship","Ship Deckhands","1250–1274","ابدأ بطاقم السفينة إذا كانت المهمة متاحة.","السفينة قرب Graveyard.","ship")
+            in 1275..1299 -> Route("Cursed Ship","Ship Engineers","1275–1299","مهمة ضمن مراحل السفينة.","داخل Cursed Ship.","ship")
+            in 1300..1324 -> Route("Cursed Ship","Ship Stewards","1300–1324","تحقق من المهمة المفتوحة.","داخل Cursed Ship.","ship")
+            in 1325..1349 -> Route("Cursed Ship","Ship Officers","1325–1349","المرحلة التالية في السفينة.","داخل Cursed Ship.","ship")
+            in 1350..1374 -> Route("Ice Castle","Arctic Warriors","1350–1374","ابدأ بهذه المهمة عند توفرها.","جنوب شرق Snow Mountain.","ice")
+            in 1375..1424 -> Route("Ice Castle","Snow Lurkers","1375–1424","مهمة ضمن نطاق Ice Castle.","قرب القلعة داخل الجزيرة.","ice")
+            in 1425..1449 -> Route("Forgotten Island","Sea Soldiers","1425–1449","ابدأ بهذه المهمة عند ظهورها.","شمال شرق Green Zone.","forgotten")
+            in 1450..1499 -> Route("Forgotten Island","Water Fighters","1450–1499","المرحلة التالية في Forgotten Island.","قرب المنطقة المائية.","forgotten")
+            else -> Route("Third Sea","متطلبات الانتقال","1500+","وصلت لمستوى الانتقال؛ راجع متطلبات فتح البحر الثالث داخل اللعبة.","تحدث إلى Experienced Captain بعد إكمال المتطلبات.","third")
         }
-        return Quad(sea, "اختيار المهمة حسب المستوى", "هذا الإصدار لا يحتوي بعد على جدول موثوق كامل لهذا العالم. استخدم لوحة المهام داخل اللعبة.", "MORE ROUTES COMING")
+        return Route(sea,"المهام غير مكتملة لهذا العالم","—","هذا الإصدار يركز حاليًا على البحر الثاني حتى لا يعرض موقعًا غير مؤكد.","استخدم لوحة المهام داخل اللعبة.","unknown")
     }
 
-    private data class Quad(val first: String, val second: String, val third: String, val fourth: String)
+    private data class Route(val island:String,val quest:String,val levelRange:String,val detail:String,val direction:String,val art:String)
+
+    private fun brandChip(): View = TextView(this).apply {
+        text = "BFA  •  GAME GUIDE"
+        textSize = 10f
+        letterSpacing = 0.12f
+        setTextColor(cyan)
+        setTypeface(null, Typeface.BOLD)
+        gravity = Gravity.CENTER
+        setPadding(dp(11),dp(7),dp(11),dp(7))
+        background = GradientDrawable().apply { setColor(Color.rgb(13,43,66)); cornerRadius=dp(30).toFloat(); setStroke(dp(1),Color.rgb(35,130,170)) }
+        layoutParams = LinearLayout.LayoutParams(-2,-2).apply { bottomMargin=dp(5) }
+    }
+
+    private inner class IslandArtView(context: android.content.Context, private val kind:String): View(context) {
+        private val paint=Paint(Paint.ANTI_ALIAS_FLAG)
+        override fun onDraw(canvas:Canvas) {
+            super.onDraw(canvas)
+            canvas.save()
+            canvas.scale(width/320f,height/150f)
+            val colors=when(kind) {
+                "snow","ice" -> intArrayOf(Color.rgb(24,70,112),Color.rgb(117,190,225))
+                "hotcold" -> intArrayOf(Color.rgb(38,49,83),Color.rgb(194,85,57))
+                "ship" -> intArrayOf(Color.rgb(21,31,62),Color.rgb(94,79,125))
+                "green" -> intArrayOf(Color.rgb(17,69,70),Color.rgb(75,151,108))
+                "graveyard" -> intArrayOf(Color.rgb(34,42,75),Color.rgb(108,104,136))
+                "forgotten" -> intArrayOf(Color.rgb(19,68,83),Color.rgb(57,151,146))
+                "third" -> intArrayOf(Color.rgb(39,42,105),Color.rgb(130,94,177))
+                else -> intArrayOf(Color.rgb(22,56,96),Color.rgb(70,131,172))
+            }
+            paint.shader=LinearGradient(0f,0f,320f,150f,colors[0],colors[1],Shader.TileMode.CLAMP)
+            canvas.drawRoundRect(0f,0f,320f,150f,22f,22f,paint)
+            paint.shader=null
+            paint.color=Color.argb(65,120,220,255)
+            for(i in 0..4) canvas.drawOval((i*78-20).toFloat(),112f+(i%2)*10,(i*78+72).toFloat(),124f+(i%2)*10,paint)
+            paint.color=Color.rgb(31,105,92)
+            canvas.drawPath(Path().apply { moveTo(35f,112f);quadTo(92f,84f,142f,99f);quadTo(224f,77f,287f,111f);quadTo(253f,137f,72f,132f);close() },paint)
+            paint.color=if(kind=="snow"||kind=="ice") Color.rgb(211,235,244) else if(kind=="hotcold") Color.rgb(192,83,54) else Color.rgb(65,151,104)
+            canvas.drawOval(58f,88f,260f,126f,paint)
+            when(kind) {
+                "snow","ice" -> { paint.color=Color.rgb(231,245,250); canvas.drawPath(Path().apply { moveTo(110f,103f);lineTo(160f,24f);lineTo(213f,103f);close() },paint) }
+                "ship" -> { paint.color=Color.rgb(39,31,43);canvas.drawRect(120f,52f,215f,100f,paint);paint.color=Color.WHITE;canvas.drawRect(162f,20f,166f,57f,paint);canvas.drawPath(Path().apply { moveTo(168f,24f);lineTo(207f,53f);lineTo(168f,53f);close() },paint) }
+                "hotcold" -> { paint.color=Color.rgb(244,111,54);canvas.drawOval(83f,85f,138f,125f,paint);paint.color=Color.rgb(191,225,240);canvas.drawOval(185f,83f,242f,122f,paint) }
+                "graveyard" -> { paint.color=Color.rgb(190,197,212);for(x in listOf(112f,151f,192f)) canvas.drawRoundRect(x,77f,x+13f,111f,5f,5f,paint) }
+                else -> { paint.color=Color.rgb(221,192,155);canvas.drawRect(137f,59f,185f,107f,paint);paint.color=Color.rgb(240,208,151);canvas.drawRect(153f,38f,169f,65f,paint);if(kind=="green"||kind=="forgotten"){paint.color=Color.rgb(29,111,75);canvas.drawCircle(82f,80f,23f,paint);canvas.drawCircle(240f,80f,27f,paint)} }
+            }
+            paint.color=Color.argb(180,255,255,255)
+            canvas.drawCircle(42f,31f,10f,paint);canvas.drawCircle(56f,31f,13f,paint);canvas.drawCircle(70f,33f,9f,paint)
+            canvas.restore()
+        }
+        override fun onMeasure(w:Int,h:Int) { setMeasuredDimension(MeasureSpec.getSize(w),dp(150)) }
+    }
 
     private fun editProfile() {
         val box = LinearLayout(this).apply {
