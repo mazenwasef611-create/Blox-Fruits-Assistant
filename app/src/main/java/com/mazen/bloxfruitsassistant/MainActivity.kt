@@ -94,10 +94,10 @@ class MainActivity : Activity() {
             elevation = dp(12).toFloat()
         }
         content.addView(logo)
-        content.addView(label("BLOX FRUITS", 29f, white, true).apply { gravity = Gravity.CENTER; letterSpacing = 0.10f })
-        content.addView(label("ASSISTANT", 17f, cyan, true).apply { gravity = Gravity.CENTER; letterSpacing = 0.24f })
+        content.addView(label("CALCULATOR", 29f, white, true).apply { gravity = Gravity.CENTER; letterSpacing = 0.10f })
+        content.addView(label("BLOX FRUITS", 17f, cyan, true).apply { gravity = Gravity.CENTER; letterSpacing = 0.24f })
         content.addView(space(12))
-        content.addView(label("مغامرتك تبدأ من هنا", 15f, Color.rgb(203, 220, 240), true).apply { gravity = Gravity.CENTER })
+        content.addView(label("كل حسابات لعبتك في مكان واحد", 15f, Color.rgb(203, 220, 240), true).apply { gravity = Gravity.CENTER })
         content.addView(space(34))
         val loading = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             isIndeterminate = true
@@ -106,7 +106,7 @@ class MainActivity : Activity() {
         }
         content.addView(loading)
         content.addView(space(12))
-        content.addView(label("PREPARING YOUR ADVENTURE", 9f, muted, true).apply { gravity = Gravity.CENTER; letterSpacing = 0.16f })
+        content.addView(label("BLOX FRUITS CALCULATOR", 9f, muted, true).apply { gravity = Gravity.CENTER; letterSpacing = 0.16f })
         splash.addView(content, android.widget.FrameLayout.LayoutParams(-1, -1))
         content.alpha = 0f
         content.scaleX = 0.94f
@@ -139,175 +139,55 @@ class MainActivity : Activity() {
             addView(root)
         }
 
-        val top = LinearLayout(this).apply {
+        val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        val brand = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0, -2, 1f) }
-        brand.addView(brandChip())
-        brand.addView(label("Blox Fruits", 30f, white, true))
-        brand.addView(label("مساعدك الذكي للتقدم", 13f, muted))
-        top.addView(brand)
-        top.addView(actionButton("خطة اللعب", true, 52) {
-            val target = root.findViewWithTag<View>("smart_grinding_section")
-            if (target != null) scroll.post { scroll.smoothScrollTo(0, target.top) }
-        }.apply { textSize = 15f; layoutParams = LinearLayout.LayoutParams(dp(132), dp(52)).apply { marginEnd = dp(7) } })
-        top.addView(actionButton("⚙", false, 48) { showSettings() }.apply { layoutParams = LinearLayout.LayoutParams(dp(52), dp(48)) })
-        root.addView(top)
+        val brand = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, -2, 1f)
+        }
+        brand.addView(label("BLOX FRUITS TOOLS", 10f, cyan, true))
+        brand.addView(label("Calculator", 31f, white, true))
+        brand.addView(label("حاسبات عملية للاعبين", 13f, muted))
+        header.addView(brand)
+        header.addView(actionButton("⚙", false, 48) { showSettings() }.apply {
+            layoutParams = LinearLayout.LayoutParams(dp(52), dp(48))
+        })
+        root.addView(header)
         root.addView(space(18))
 
-        val hero = card(panel2, 22)
-        hero.addView(label("PLAYER PROFILE   •   ملف اللاعب", 10f, cyan, true))
-        hero.addView(space(9))
-        val stats = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        stats.addView(stat("LEVEL", level.toString(), 1f))
-        stats.addView(stat("WORLD", sea.replace(" ", "\n").uppercase(), 1f))
-        stats.addView(stat("FRUIT", fruit.uppercase(), 1.3f))
-        hero.addView(stats)
-        hero.addView(space(14))
-        hero.addView(actionButton("تعديل بيانات اللاعب", false) { editProfile() })
-        root.addView(hero)
+        val intro = card(panel2, 20)
+        intro.addView(label("PLAYER PROFILE", 10f, cyan, true))
+        intro.addView(space(6))
+        intro.addView(label("Level $level  •  $sea", 19f, white, true))
+        intro.addView(label("Fruit: $fruit", 13f, muted))
+        intro.addView(space(10))
+        intro.addView(actionButton("تعديل بيانات اللاعب", false) { editProfile() })
+        root.addView(intro)
         root.addView(space(22))
 
-        root.addView(section("SMART GRINDING", "خطة التدريب الذكية").apply { tag = "smart_grinding_section" })
-        val recData = recommendation()
-        val rec = card(panel, 18)
-        rec.addView(label("أفضل مكان تبدأ منه حسب مستواك", 11f, green, true))
-        rec.addView(islandImage(recData.art, 176).apply { contentDescription = "صورة جزيرة " + recData.island })
-        rec.addView(space(10))
-        rec.addView(label(recData.island, 23f, white, true))
-        rec.addView(label("المهمة: " + recData.quest, 16f, cyan, true))
-        rec.addView(label("المستوى: " + recData.levelRange, 12f, purple, true))
-        rec.addView(space(7))
-        rec.addView(label(recData.detail, 13f, muted))
-        rec.addView(space(8))
-        rec.addView(label("📍 " + recData.direction, 12f, white, true))
-        rec.addView(label("الصور المتاحة لقطات من اللعبة؛ والجزر التي لا تتوفر لها صورة تستخدم رسمًا توضيحيًا.", 10f, muted))
-        root.addView(rec)
-        root.addView(space(20))
-
-        root.addView(section("ISLAND GALLERY", "دليل الجزر بالصور"))
-        val gallery = card(panel, 18)
-        gallery.addView(label("العالم الأول • FIRST SEA", 13f, cyan, true))
-        gallery.addView(label("من المستوى 1 إلى 700 • تشمل الجزر العلوية", 11f, muted))
-        gallery.addView(islandRow(
-            Triple("Starter Island", "1–10", "starter"),
-            Triple("Jungle", "10–30", "jungle")
-        ))
-        gallery.addView(islandRow(
-            Triple("Pirate Village", "30–60", "pirate"),
-            Triple("Desert", "60–90", "desert")
-        ))
-        gallery.addView(islandRow(
-            Triple("Frozen Village", "90–120", "frozen"),
-            Triple("Marine Fortress", "120–150", "marine")
-        ))
-        gallery.addView(islandRow(
-            Triple("Skylands (Lower)", "150–190", "sky"),
-            Triple("Prison", "190–250", "prison")
-        ))
-        gallery.addView(islandRow(
-            Triple("Colosseum", "250–300", "colosseum"),
-            Triple("Magma Village", "300–375", "magma")
-        ))
-        gallery.addView(islandRow(
-            Triple("Underwater City", "375–450", "underwater"),
-            Triple("Upper Skylands", "450–625", "skyupper")
-        ))
-        gallery.addView(islandRow(
-            Triple("Fountain City", "625–700", "fountain"),
-            Triple("Middle Town", "مركز آمن", "hub")
-        ))
-        gallery.addView(space(12))
-        gallery.addView(label("العالم الثاني • SECOND SEA", 13f, cyan, true))
-        gallery.addView(label("جزر البحر الثاني", 11f, muted))
-        gallery.addView(islandRow(
-            Triple("Kingdom of Rose", "700–875", "rose"),
-            Triple("Green Zone", "875–950", "green")
-        ))
-        gallery.addView(islandRow(
-            Triple("Graveyard", "950–1000", "graveyard"),
-            Triple("Snow Mountain", "1000–1100", "snow")
-        ))
-        gallery.addView(islandRow(
-            Triple("Hot and Cold", "1100–1250", "hotcold"),
-            Triple("Cursed Ship", "1250–1350", "ship")
-        ))
-        gallery.addView(islandRow(
-            Triple("Ice Castle", "1350–1425", "ice"),
-            Triple("Forgotten Island", "1425–1500", "forgotten")
-        ))
-        gallery.addView(space(12))
-        gallery.addView(label("العالم الثالث • THIRD SEA", 13f, cyan, true))
-        gallery.addView(label("جزر البحر الثالث حتى نهاية التقدم", 11f, muted))
-        gallery.addView(islandRow(
-            Triple("Port Town", "1500–1575", "port"),
-            Triple("Hydra Island", "1575–1700", "hydra")
-        ))
-        gallery.addView(islandRow(
-            Triple("Great Tree", "1700–1775", "greattree"),
-            Triple("Floating Turtle", "1775–1975", "turtle")
-        ))
-        gallery.addView(islandRow(
-            Triple("Haunted Castle", "1975–2075", "haunted"),
-            Triple("Sea of Treats", "2075–2450", "treats")
-        ))
-        gallery.addView(islandRow(
-            Triple("Tiki Outpost", "2450–2600", "tiki"),
-            Triple("Submerged Island", "2600–2800", "submerged")
-        ))
-        gallery.addView(islandRow(
-            Triple("Castle on the Sea", "مركز آمن", "castle"),
-            Triple("Mirage Island", "جزيرة خاصة", "mirage")
-        ))
-        root.addView(gallery)
-        root.addView(space(20))
-
-        root.addView(section("DAILY CHECKLIST", "قائمة جلسة اللعب").apply { tag = "daily_checklist_section" })
-        val checklist = card(panel, 18)
-        checklist.addView(label("علّم على الخطوات التي أنهيتها بنفسك.", 12f, muted))
-        checklist.addView(checkRow("goal_1", "تنفيذ المهمة المناسبة", "ابدأ بالمهمة المقترحة وتأكد من شروطها داخل اللعبة."))
-        checklist.addView(checkRow("goal_2", "جمع المكافآت", "راجع المكافآت والعناصر التي حصلت عليها."))
-        checklist.addView(checkRow("goal_3", "تحديث ملف اللاعب", "حدّث المستوى والفاكهة بعد تقدمك."))
-        checklist.addView(checkRow("goal_4", "مراجعة الهدف التالي", "اختر هدفًا واضحًا للجلسة القادمة."))
-        checklist.addView(actionButton("إعادة تعيين قائمة الجلسة", false) {
-            listOf("goal_1", "goal_2", "goal_3", "goal_4").forEach { prefs.edit().putBoolean(it, false).apply() }
-            render()
-            Toast.makeText(this, "تمت إعادة تعيين القائمة", Toast.LENGTH_SHORT).show()
-        })
-        root.addView(checklist)
-        root.addView(space(20))
-
-        root.addView(section("QUICK ACCESS", "الوصول السريع"))
-        val quick = card(panel, 18)
-        quick.addView(actionButton("تحديث التوصية", true) {
-            loadProfile()
-            render()
-            Toast.makeText(this, "تم تحديث بيانات التوصية", Toast.LENGTH_SHORT).show()
-        })
-        quick.addView(actionButton("تعديل ملف اللاعب", false) { editProfile() })
-        quick.addView(actionButton("فتح قائمة المهام", false) {
-            val target = root.findViewWithTag<View>("daily_checklist_section")
-            if (target != null) scroll.post { scroll.smoothScrollTo(0, target.top) }
-        })
-        root.addView(quick)
-        root.addView(space(20))
-
-        root.addView(section("BUILD LAB", "معمل توزيع نقاط الإحصائيات"))
-        val buildCard = card(panel, 18)
-        buildCard.addView(label("احسب توزيع النقاط غير الموزعة حسب أسلوب لعبك بدل التخمين.", 12f, muted))
-        buildCard.addView(space(8))
-        buildCard.addView(actionButton("افتح حاسبة توزيع النقاط", true) { showBuildPlanner() })
-        buildCard.addView(label("القوالب اقتراحات عامة وليست Build إلزامية؛ عدّلها حسب سلاحك وطريقة لعبك.", 10f, muted))
-        root.addView(buildCard)
+        root.addView(section("STAT CALCULATOR", "حاسبة توزيع نقاط الإحصائيات"))
+        val statsCard = card(panel, 18)
+        statsCard.addView(label("قسّم نقاطك المتاحة على Melee وDefense والفاكهة أو السيف، واعرف إجمالي كل قسم.", 13f, muted))
+        statsCard.addView(space(10))
+        statsCard.addView(actionButton("افتح حاسبة الإحصائيات", true) { showBuildPlanner() })
+        root.addView(statsCard)
         root.addView(space(16))
 
+        root.addView(section("PLAYER UTILITIES", "أدوات اللاعب"))
+        val tools = card(panel, 18)
+        tools.addView(label("ملف اللاعب يُستخدم لحفظ مستواك وعالمك والفاكهة الحالية لتسهيل الحسابات.", 13f, muted))
+        tools.addView(actionButton("تحديث المستوى والفاكهة", false) { editProfile() })
+        root.addView(tools)
+        root.addView(space(18))
+
         val note = card(Color.rgb(39, 31, 25), 15)
-        note.addView(label("تنبيه مهم", 12f, Color.rgb(255, 194, 112), true))
-        note.addView(label("التطبيق Companion معلوماتي: لا يغيّر Roblox، ولا ينفّذ اللعب تلقائيًا، ولا يقرأ ذاكرة اللعبة. قد تتغير المهام بعد تحديثات اللعبة؛ تحقق دائمًا من لوحة المهام داخلها.", 12f, Color.rgb(231, 211, 184)))
+        note.addView(label("ملاحظة", 12f, Color.rgb(255, 194, 112), true))
+        note.addView(label("هذه الحاسبة أداة مساعدة مستقلة؛ لا تتصل بحساب Roblox ولا تغيّر بيانات اللعبة. نسب التوزيع قوالب تقريبية وليست توصية رسمية أو Build مثاليًا لكل لاعب.", 12f, Color.rgb(231, 211, 184)))
         root.addView(note)
         root.addView(space(20))
-        root.addView(label("BLOX FRUITS ASSISTANT  •  VERSION 2.0.1", 10f, muted, true).apply { gravity = Gravity.CENTER })
+        root.addView(label("CALCULATOR BLOX FRUITS • VERSION 2.2.0", 10f, muted, true).apply { gravity = Gravity.CENTER })
         setContentView(scroll)
     }
 
