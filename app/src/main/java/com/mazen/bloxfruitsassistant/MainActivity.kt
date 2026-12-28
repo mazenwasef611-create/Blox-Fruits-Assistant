@@ -175,6 +175,13 @@ class MainActivity : Activity() {
         root.addView(statsCard)
         root.addView(space(16))
 
+        root.addView(section("TRADING VALUE CALCULATOR", "حاسبة قيم التداول"))
+        val tradeCard = card(panel, 18)
+        tradeCard.addView(label("قائمة عناصر بتصميم سوق التداول: فواكه وسكنات وGamepasses.", 13f, muted))
+        tradeCard.addView(actionButton("افتح سوق الأسعار", true) { showTradingValues() })
+        root.addView(tradeCard)
+        root.addView(space(16))
+
         root.addView(section("PLAYER UTILITIES", "أدوات اللاعب"))
         val tools = card(panel, 18)
         tools.addView(label("ملف اللاعب يُستخدم لحفظ مستواك وعالمك والفاكهة الحالية لتسهيل الحسابات.", 13f, muted))
@@ -469,6 +476,130 @@ class MainActivity : Activity() {
             }
         }.start()
         return frame
+    }
+
+
+    private fun showTradingValues() {
+        data class TradeItem(val name: String, val category: String, val value: String, val rarity: String, val emoji: String)
+        val items = listOf(
+            TradeItem("Ruby Diamond","Skins","100M","Limited","💎"),
+            TradeItem("Torment Pain","Skins","90M","Limited","🩷"),
+            TradeItem("Requiem Eagle","Skins","50M","Limited","🦅"),
+            TradeItem("Scarlet Ghost","Skins","25M","Limited","👻"),
+            TradeItem("Glacier Eagle","Skins","25M","Limited","🦅"),
+            TradeItem("Bluesteel Rocket","Skins","10M","Limited","🚀"),
+            TradeItem("Topaz Diamond","Skins","15M","Limited","💠"),
+            TradeItem("Celebration Bomb","Skins","15M","Limited","💣"),
+            TradeItem("Lime Blade","Skins","10M","Limited","🗡️"),
+            TradeItem("Fruit Notifier","Gamepasses","2.88B","Gamepass","📡"),
+            TradeItem("Mythical Scrolls","Gamepasses","1.2B","Gamepass","📜"),
+            TradeItem("Dark Blade","Gamepasses","825M","Gamepass","⚔️"),
+            TradeItem("Legendary Scrolls","Gamepasses","480M","Gamepass","📜"),
+            TradeItem("2x Mastery","Gamepasses","300M","Gamepass","✨"),
+            TradeItem("2x Money","Gamepasses","300M","Gamepass","💰"),
+            TradeItem("+1 Fruit Storage","Gamepasses","270M","Gamepass","🎒"),
+            TradeItem("2x Boss Drops","Gamepasses","180M","Gamepass","🎁"),
+            TradeItem("Fast Boats","Gamepasses","180M","Gamepass","🚤"),
+            TradeItem("Vibes (Frame Break)","Skins","12.31B","Limited","🌅"),
+            TradeItem("Galaxy Empyrean","Skins","11.13B","Limited","🌌"),
+            TradeItem("Empyrean (Kitsune)","Skins","8.71B","Limited","🦊"),
+            TradeItem("Ember Dragon (West)","Skins","8.82B","Limited","🐉"),
+            TradeItem("Parrot Eagle","Skins","12.74B","Limited","🦜"),
+            TradeItem("Meme-Meme","Skins","13.5B","Limited","🚧"),
+            TradeItem("Purple Lightning","Skins","6.33B","Limited","⚡"),
+            TradeItem("Ravenous Venom","Skins","3.19B","Limited","☠️"),
+            TradeItem("Super Spirit Pain","Skins","3.55B","Limited","🌀"),
+            TradeItem("Arcsteel Magnet","Skins","8.31B","Limited","🧲"),
+            TradeItem("Snow Leopard Tiger","Skins","7.92B","Limited","🐅"),
+            TradeItem("Runic Fiend (Yeti)","Skins","6.93B","Limited","👹")
+        )
+        val screen = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(16), dp(16), dp(20))
+            setBackgroundColor(bg)
+        }
+        val scroll = ScrollView(this).apply { isFillViewport = true; addView(screen) }
+        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val heading = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0,-2,1f) }
+        heading.addView(label("BLOX FRUITS MARKET",10f,cyan,true))
+        heading.addView(label("Trading Values",26f,white,true))
+        heading.addView(label("ابحث وقارن قيم العناصر",12f,muted))
+        top.addView(heading)
+        top.addView(actionButton("رجوع",false,44) { render() }.apply { layoutParams=LinearLayout.LayoutParams(dp(82),dp(44)) })
+        screen.addView(top)
+        screen.addView(space(14))
+        val search = EditText(this).apply {
+            hint = "ابحث عن فاكهة أو عنصر..."
+            setSingleLine(true)
+            setTextColor(white)
+            setHintTextColor(muted)
+            background = GradientDrawable().apply { setColor(panel2); cornerRadius=dp(24).toFloat(); setStroke(dp(1),Color.rgb(54,78,112)) }
+            setPadding(dp(16),dp(10),dp(16),dp(10))
+        }
+        screen.addView(search,LinearLayout.LayoutParams(-1,dp(52)))
+        screen.addView(space(12))
+        val tabs=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER }
+        val list=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
+        var category="All"
+        fun refresh() {
+            list.removeAllViews()
+            val q=search.text.toString().trim().lowercase()
+            val filtered=items.filter { (category=="All" || it.category==category) && (q.isEmpty() || it.name.lowercase().contains(q)) }
+            if(filtered.isEmpty()) list.addView(label("مفيش عناصر مطابقة للبحث.",14f,muted).apply { setPadding(dp(8),dp(20),dp(8),dp(20)) })
+            filtered.chunked(2).forEach { pair ->
+                val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.TOP }
+                pair.forEach { item ->
+                    val tile=LinearLayout(this).apply {
+                        orientation=LinearLayout.VERTICAL
+                        setPadding(dp(12),dp(12),dp(12),dp(12))
+                        background=GradientDrawable().apply { setColor(Color.rgb(19,27,43)); cornerRadius=dp(17).toFloat(); setStroke(dp(1),Color.rgb(42,57,82)) }
+                        layoutParams=LinearLayout.LayoutParams(0,-2,1f).apply { setMargins(dp(4),dp(4),dp(4),dp(8)) }
+                        isClickable=true
+                        isFocusable=true
+                        setOnClickListener {
+                            AlertDialog.Builder(this@MainActivity).setTitle(item.name)
+                                .setMessage("القيمة المسجلة في صورك: ${item.value} Beli\nالفئة: ${item.category}\n\nدي قيمة مرجعية من الصور وليست سعرًا لحظيًا مؤكدًا.")
+                                .setPositiveButton("حسنًا",null).show()
+                        }
+                    }
+                    tile.addView(label(item.emoji,31f,white,true).apply { gravity=Gravity.CENTER })
+                    tile.addView(label(item.name,14f,white,true))
+                    tile.addView(label(item.rarity,10f,muted))
+                    tile.addView(space(6))
+                    tile.addView(label("◆  ${item.value}",16f,Color.rgb(206,178,255),true))
+                    row.addView(tile)
+                }
+                if(pair.size==1) row.addView(View(this).apply { layoutParams=LinearLayout.LayoutParams(0,1,1f) })
+                list.addView(row)
+            }
+        }
+        fun addTab(title:String,key:String) {
+            val b=Button(this).apply {
+                text=title; isAllCaps=false; textSize=11f
+                setTextColor(white)
+                background=GradientDrawable().apply { setColor(panel2); cornerRadius=dp(18).toFloat() }
+                layoutParams=LinearLayout.LayoutParams(0,dp(42),1f).apply { setMargins(dp(3),0,dp(3),0) }
+                setOnClickListener { category=key; refresh() }
+            }
+            tabs.addView(b)
+        }
+        addTab("الكل","All"); addTab("Skins","Skins"); addTab("Gamepasses","Gamepasses")
+        screen.addView(tabs)
+        screen.addView(space(8))
+        screen.addView(label("قيمة العناصر • Beli",16f,white,true))
+        screen.addView(list)
+        screen.addView(space(12))
+        val warning=card(Color.rgb(48,35,24),15)
+        warning.addView(label("تنبيه مهم عن الأسعار",12f,Color.rgb(255,195,120),true))
+        warning.addView(label("الأرقام هنا من لقطات الشاشة التي أرسلتها، وليست أسعار اليوم المؤكدة. يلزم ربط مصدر بيانات موثوق قبل عرض تحديث يومي تلقائي.",11f,Color.rgb(235,215,190)))
+        screen.addView(warning)
+        search.addTextChangedListener(object: android.text.TextWatcher {
+            override fun beforeTextChanged(s:CharSequence?,start:Int,count:Int,after:Int) {}
+            override fun onTextChanged(s:CharSequence?,start:Int,before:Int,count:Int) { refresh() }
+            override fun afterTextChanged(s:android.text.Editable?) {}
+        })
+        refresh()
+        setContentView(scroll)
     }
 
     private fun showBuildPlanner() {
