@@ -480,126 +480,222 @@ class MainActivity : Activity() {
 
 
     private fun showTradingValues() {
-        data class TradeItem(val name: String, val category: String, val value: String, val rarity: String, val emoji: String)
+        data class TradeItem(val name:String,val category:String,val value:String,val tag:String,val emoji:String)
         val items = listOf(
-            TradeItem("Ruby Diamond","Skins","100M","Limited","💎"),
-            TradeItem("Torment Pain","Skins","90M","Limited","🩷"),
-            TradeItem("Requiem Eagle","Skins","50M","Limited","🦅"),
-            TradeItem("Scarlet Ghost","Skins","25M","Limited","👻"),
-            TradeItem("Glacier Eagle","Skins","25M","Limited","🦅"),
-            TradeItem("Bluesteel Rocket","Skins","10M","Limited","🚀"),
-            TradeItem("Topaz Diamond","Skins","15M","Limited","💠"),
-            TradeItem("Celebration Bomb","Skins","15M","Limited","💣"),
-            TradeItem("Lime Blade","Skins","10M","Limited","🗡️"),
-            TradeItem("Fruit Notifier","Gamepasses","2.88B","Gamepass","📡"),
-            TradeItem("Mythical Scrolls","Gamepasses","1.2B","Gamepass","📜"),
-            TradeItem("Dark Blade","Gamepasses","825M","Gamepass","⚔️"),
-            TradeItem("Legendary Scrolls","Gamepasses","480M","Gamepass","📜"),
-            TradeItem("2x Mastery","Gamepasses","300M","Gamepass","✨"),
-            TradeItem("2x Money","Gamepasses","300M","Gamepass","💰"),
-            TradeItem("+1 Fruit Storage","Gamepasses","270M","Gamepass","🎒"),
-            TradeItem("2x Boss Drops","Gamepasses","180M","Gamepass","🎁"),
-            TradeItem("Fast Boats","Gamepasses","180M","Gamepass","🚤"),
-            TradeItem("Vibes (Frame Break)","Skins","12.31B","Limited","🌅"),
-            TradeItem("Galaxy Empyrean","Skins","11.13B","Limited","🌌"),
-            TradeItem("Empyrean (Kitsune)","Skins","8.71B","Limited","🦊"),
-            TradeItem("Ember Dragon (West)","Skins","8.82B","Limited","🐉"),
-            TradeItem("Parrot Eagle","Skins","12.74B","Limited","🦜"),
-            TradeItem("Meme-Meme","Skins","13.5B","Limited","🚧"),
-            TradeItem("Purple Lightning","Skins","6.33B","Limited","⚡"),
-            TradeItem("Ravenous Venom","Skins","3.19B","Limited","☠️"),
-            TradeItem("Super Spirit Pain","Skins","3.55B","Limited","🌀"),
-            TradeItem("Arcsteel Magnet","Skins","8.31B","Limited","🧲"),
-            TradeItem("Snow Leopard Tiger","Skins","7.92B","Limited","🐅"),
-            TradeItem("Runic Fiend (Yeti)","Skins","6.93B","Limited","👹")
+            TradeItem("Ruby Diamond","Skins","100M","LIMITED","💎"),
+            TradeItem("Torment Pain","Skins","90M","LIMITED","🩷"),
+            TradeItem("Requiem Eagle","Skins","50M","LIMITED","🦅"),
+            TradeItem("Scarlet Ghost","Skins","25M","LIMITED","👻"),
+            TradeItem("Glacier Eagle","Skins","25M","LIMITED","🦅"),
+            TradeItem("Bluesteel Rocket","Skins","10M","LIMITED","🚀"),
+            TradeItem("Topaz Diamond","Skins","15M","LIMITED","💠"),
+            TradeItem("Celebration Bomb","Skins","15M","LIMITED","💣"),
+            TradeItem("Lime Blade","Skins","10M","LIMITED","🗡️"),
+            TradeItem("Vibes (Frame Break)","Skins","12.31B","LIMITED","🌅"),
+            TradeItem("Galaxy Empyrean","Skins","11.13B","LIMITED","🌌"),
+            TradeItem("Empyrean (Kitsune)","Skins","8.71B","LIMITED","🦊"),
+            TradeItem("Ember Dragon (West)","Skins","8.82B","LIMITED","🐉"),
+            TradeItem("Parrot Eagle","Skins","12.74B","LIMITED","🦜"),
+            TradeItem("Meme-Meme","Skins","13.5B","LIMITED","🚧"),
+            TradeItem("Purple Lightning","Skins","6.33B","LIMITED","⚡"),
+            TradeItem("Ravenous Venom","Skins","3.19B","LIMITED","☠️"),
+            TradeItem("Super Spirit Pain","Skins","3.55B","LIMITED","🌀"),
+            TradeItem("Arcsteel Magnet","Skins","8.31B","LIMITED","🧲"),
+            TradeItem("Snow Leopard Tiger","Skins","7.92B","LIMITED","🐅"),
+            TradeItem("Runic Fiend (Yeti)","Skins","6.93B","LIMITED","👹"),
+            TradeItem("Fruit Notifier","Gamepasses","2.88B","GAMEPASS","📡"),
+            TradeItem("Mythical Scrolls","Gamepasses","1.2B","GAMEPASS","📜"),
+            TradeItem("Dark Blade","Gamepasses","825M","GAMEPASS","⚔️"),
+            TradeItem("Legendary Scrolls","Gamepasses","480M","GAMEPASS","📜"),
+            TradeItem("2x Mastery","Gamepasses","300M","GAMEPASS","✨"),
+            TradeItem("2x Money","Gamepasses","300M","GAMEPASS","💰"),
+            TradeItem("+1 Fruit Storage","Gamepasses","270M","GAMEPASS","🎒"),
+            TradeItem("2x Boss Drops","Gamepasses","180M","GAMEPASS","🎁"),
+            TradeItem("Fast Boats","Gamepasses","180M","GAMEPASS","🚤")
         )
-        val screen = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(16), dp(16), dp(20))
-            setBackgroundColor(bg)
+        val purple = Color.rgb(105, 55, 224)
+        val purpleLight = Color.rgb(239, 233, 255)
+        val ink = Color.rgb(35, 35, 43)
+        val grey = Color.rgb(119, 119, 129)
+        val page = Color.rgb(255,255,255)
+        window.statusBarColor = purple
+        window.navigationBarColor = page
+        if (Build.VERSION.SDK_INT >= 23) window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+
+        val pageRoot = LinearLayout(this).apply {
+            orientation=LinearLayout.VERTICAL
+            setBackgroundColor(page)
         }
-        val scroll = ScrollView(this).apply { isFillViewport = true; addView(screen) }
-        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        val heading = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0,-2,1f) }
-        heading.addView(label("BLOX FRUITS MARKET",10f,cyan,true))
-        heading.addView(label("Trading Values",26f,white,true))
-        heading.addView(label("ابحث وقارن قيم العناصر",12f,muted))
-        top.addView(heading)
-        top.addView(actionButton("رجوع",false,44) { render() }.apply { layoutParams=LinearLayout.LayoutParams(dp(82),dp(44)) })
-        screen.addView(top)
-        screen.addView(space(14))
-        val search = EditText(this).apply {
-            hint = "ابحث عن فاكهة أو عنصر..."
-            setSingleLine(true)
-            setTextColor(white)
-            setHintTextColor(muted)
-            background = GradientDrawable().apply { setColor(panel2); cornerRadius=dp(24).toFloat(); setStroke(dp(1),Color.rgb(54,78,112)) }
-            setPadding(dp(16),dp(10),dp(16),dp(10))
+        val scroll = ScrollView(this).apply { isFillViewport=true; clipToPadding=false }
+        val body = LinearLayout(this).apply {
+            orientation=LinearLayout.VERTICAL
+            setPadding(dp(14),dp(14),dp(14),dp(150))
+            setBackgroundColor(page)
         }
-        screen.addView(search,LinearLayout.LayoutParams(-1,dp(52)))
-        screen.addView(space(12))
-        val tabs=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER }
-        val list=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
+        scroll.addView(body)
+
+        val top = LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL }
+        top.addView(label("Add to Your items",22f,ink,true),LinearLayout.LayoutParams(0,-2,1f))
+        val close=actionButton("✕",false,44) { render() }
+        top.addView(close,LinearLayout.LayoutParams(dp(48),dp(46)))
+        body.addView(top)
+        body.addView(space(16))
+
+        val searchWrap=LinearLayout(this).apply {
+            orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL
+            setPadding(dp(15),0,dp(5),0)
+            background=GradientDrawable().apply { setColor(Color.rgb(244,244,246));cornerRadius=dp(30).toFloat();setStroke(dp(1),Color.rgb(232,232,235)) }
+        }
+        val search=EditText(this).apply {
+            hint="Search items"; textSize=16f; setSingleLine(true)
+            setTextColor(ink);setHintTextColor(grey)
+            background=null
+            layoutParams=LinearLayout.LayoutParams(0,dp(52),1f)
+        }
+        searchWrap.addView(search)
+        val searchButton=TextView(this).apply {
+            text="⌕";textSize=30f;gravity=Gravity.CENTER
+            setTextColor(Color.WHITE)
+            background=GradientDrawable().apply { setColor(purple);cornerRadius=dp(28).toFloat() }
+            layoutParams=LinearLayout.LayoutParams(dp(46),dp(46))
+        }
+        searchWrap.addView(searchButton)
+        body.addView(searchWrap)
+        body.addView(space(15))
+
         var category="All"
-        fun refresh() {
-            list.removeAllViews()
+        var rarityOnly=false
+        val selected=linkedSetOf<String>()
+        val categoryTabs=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER }
+        val content=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL }
+        val selectedText=label("Nothing picked yet",15f,ink,true)
+        val done=Button(this).apply {
+            text="Done";isAllCaps=false;textSize=17f
+            setTextColor(Color.WHITE)
+            background=GradientDrawable().apply { setColor(purple);cornerRadius=dp(12).toFloat() }
+        }
+        fun updateSelected() {
+            selectedText.text=if(selected.isEmpty()) "Nothing picked yet" else selected.joinToString("  •  ")
+        }
+        fun refreshGrid() {
+            content.removeAllViews()
             val q=search.text.toString().trim().lowercase()
-            val filtered=items.filter { (category=="All" || it.category==category) && (q.isEmpty() || it.name.lowercase().contains(q)) }
-            if(filtered.isEmpty()) list.addView(label("مفيش عناصر مطابقة للبحث.",14f,muted).apply { setPadding(dp(8),dp(20),dp(8),dp(20)) })
-            filtered.chunked(2).forEach { pair ->
-                val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL; gravity=Gravity.TOP }
-                pair.forEach { item ->
+            val filtered=items.filter {
+                (category=="All" || it.category==category) &&
+                (!rarityOnly || it.tag=="LIMITED") &&
+                (q.isEmpty() || it.name.lowercase().contains(q))
+            }
+            if(filtered.isEmpty()) {
+                content.addView(label(if(category=="Fruits") "قائمة الفواكه وأسعارها هتظهر بعد إضافة مصدر موثوق." else "No items found",13f,grey).apply { setPadding(dp(8),dp(22),dp(8),dp(22)) })
+                return
+            }
+            filtered.chunked(3).forEach { group ->
+                val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL;gravity=Gravity.TOP }
+                group.forEach { item ->
                     val tile=LinearLayout(this).apply {
                         orientation=LinearLayout.VERTICAL
-                        setPadding(dp(12),dp(12),dp(12),dp(12))
-                        background=GradientDrawable().apply { setColor(Color.rgb(19,27,43)); cornerRadius=dp(17).toFloat(); setStroke(dp(1),Color.rgb(42,57,82)) }
-                        layoutParams=LinearLayout.LayoutParams(0,-2,1f).apply { setMargins(dp(4),dp(4),dp(4),dp(8)) }
-                        isClickable=true
-                        isFocusable=true
+                        setPadding(dp(9),dp(9),dp(9),dp(10))
+                        background=GradientDrawable().apply {
+                            setColor(if(selected.contains(item.name)) purpleLight else Color.rgb(247,247,249))
+                            cornerRadius=dp(18).toFloat()
+                            setStroke(dp(1),if(selected.contains(item.name)) purple else Color.rgb(245,245,247))
+                        }
+                        layoutParams=LinearLayout.LayoutParams(0,-2,1f).apply { setMargins(dp(3),dp(4),dp(3),dp(5)) }
+                        isClickable=true;isFocusable=true
                         setOnClickListener {
-                            AlertDialog.Builder(this@MainActivity).setTitle(item.name)
-                                .setMessage("القيمة المسجلة في صورك: ${item.value} Beli\nالفئة: ${item.category}\n\nدي قيمة مرجعية من الصور وليست سعرًا لحظيًا مؤكدًا.")
-                                .setPositiveButton("حسنًا",null).show()
+                            if(selected.contains(item.name)) selected.remove(item.name) else selected.add(item.name)
+                            updateSelected();refreshGrid()
                         }
                     }
-                    tile.addView(label(item.emoji,31f,white,true).apply { gravity=Gravity.CENTER })
-                    tile.addView(label(item.name,14f,white,true))
-                    tile.addView(label(item.rarity,10f,muted))
-                    tile.addView(space(6))
-                    tile.addView(label("◆  ${item.value}",16f,Color.rgb(206,178,255),true))
+                    val art=android.widget.FrameLayout(this).apply {
+                        background=GradientDrawable().apply { setColor(Color.WHITE);cornerRadius=dp(14).toFloat() }
+                        layoutParams=LinearLayout.LayoutParams(-1,dp(92))
+                    }
+                    art.addView(label(item.emoji,39f,ink,true).apply { gravity=Gravity.CENTER })
+                    val badge=TextView(this).apply {
+                        text=item.tag;textSize=8f;setTextColor(Color.WHITE);gravity=Gravity.CENTER
+                        setPadding(dp(5),dp(3),dp(5),dp(3))
+                        background=GradientDrawable().apply { setColor(if(item.tag=="LIMITED") Color.rgb(235,91,25) else Color.rgb(115,115,120));cornerRadius=dp(10).toFloat() }
+                    }
+                    art.addView(badge,android.widget.FrameLayout.LayoutParams(-2,-2,Gravity.TOP or Gravity.END).apply { topMargin=dp(5);rightMargin=dp(3) })
+                    tile.addView(art)
+                    tile.addView(space(7))
+                    tile.addView(label(item.name,12f,ink,true).apply { minLines=2;maxLines=2 })
+                    tile.addView(space(5))
+                    tile.addView(label("◆  "+item.value,14f,ink,true))
                     row.addView(tile)
                 }
-                if(pair.size==1) row.addView(View(this).apply { layoutParams=LinearLayout.LayoutParams(0,1,1f) })
-                list.addView(row)
+                if(group.size<3) repeat(3-group.size) {
+                    row.addView(View(this).apply { layoutParams=LinearLayout.LayoutParams(0,dp(1),1f) })
+                }
+                content.addView(row)
             }
         }
-        fun addTab(title:String,key:String) {
-            val b=Button(this).apply {
-                text=title; isAllCaps=false; textSize=11f
-                setTextColor(white)
-                background=GradientDrawable().apply { setColor(panel2); cornerRadius=dp(18).toFloat() }
-                layoutParams=LinearLayout.LayoutParams(0,dp(42),1f).apply { setMargins(dp(3),0,dp(3),0) }
-                setOnClickListener { category=key; refresh() }
+        fun addCategory(title:String,key:String) {
+            val b=TextView(this).apply {
+                text=title;textSize=12f;gravity=Gravity.CENTER
+                setTextColor(if(category==key) purple else grey)
+                setPadding(dp(8),dp(11),dp(8),dp(11))
+                layoutParams=LinearLayout.LayoutParams(0,dp(54),1f)
+                setOnClickListener { category=key;refreshGrid(); 
+                    for(i in 0 until categoryTabs.childCount) (categoryTabs.getChildAt(i) as TextView).setTextColor(if((categoryTabs.getChildAt(i).tag as String)==category) purple else grey)
+                }
+                tag=key
             }
-            tabs.addView(b)
+            categoryTabs.addView(b)
         }
-        addTab("الكل","All"); addTab("Skins","Skins"); addTab("Gamepasses","Gamepasses")
-        screen.addView(tabs)
-        screen.addView(space(8))
-        screen.addView(label("قيمة العناصر • Beli",16f,white,true))
-        screen.addView(list)
-        screen.addView(space(12))
-        val warning=card(Color.rgb(48,35,24),15)
-        warning.addView(label("تنبيه مهم عن الأسعار",12f,Color.rgb(255,195,120),true))
-        warning.addView(label("الأرقام هنا من لقطات الشاشة التي أرسلتها، وليست أسعار اليوم المؤكدة. يلزم ربط مصدر بيانات موثوق قبل عرض تحديث يومي تلقائي.",11f,Color.rgb(235,215,190)))
-        screen.addView(warning)
-        search.addTextChangedListener(object: android.text.TextWatcher {
+        addCategory("▦\nAll","All")
+        addCategory("🍈\nFruits","Fruits")
+        addCategory("🧩\nSkins","Skins")
+        addCategory("🎟\nGamepasses","Gamepasses")
+        body.addView(categoryTabs)
+        body.addView(space(8))
+
+        val subTabs=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL }
+        val allTab=label("All items",14f,purple,true)
+        val haveTab=label("Have  0",13f,grey)
+        val wantTab=label("Want  "+selected.size,13f,grey)
+        allTab.setPadding(dp(10),dp(12),dp(10),dp(12))
+        haveTab.setPadding(dp(10),dp(12),dp(10),dp(12))
+        wantTab.setPadding(dp(10),dp(12),dp(10),dp(12))
+        subTabs.addView(allTab);subTabs.addView(haveTab);subTabs.addView(wantTab)
+        body.addView(subTabs)
+
+        val filters=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL }
+        val rarity=Button(this).apply {
+            text="💎  Mythical";isAllCaps=false;textSize=11f
+            setTextColor(ink);background=GradientDrawable().apply { setColor(Color.WHITE);cornerRadius=dp(24).toFloat();setStroke(dp(1),Color.rgb(230,230,233)) }
+            layoutParams=LinearLayout.LayoutParams(0,dp(42),1f).apply { setMargins(dp(2),dp(5),dp(4),dp(8)) }
+            setOnClickListener { rarityOnly=!rarityOnly;setTextColor(if(rarityOnly) purple else ink);refreshGrid() }
+        }
+        val valueSort=Button(this).apply {
+            text="Value ↓";isAllCaps=false;textSize=11f;setTextColor(ink)
+            background=GradientDrawable().apply { setColor(Color.WHITE);cornerRadius=dp(24).toFloat();setStroke(dp(1),Color.rgb(230,230,233)) }
+            layoutParams=LinearLayout.LayoutParams(0,dp(42),1f).apply { setMargins(dp(4),dp(5),dp(2),dp(8)) }
+        }
+        filters.addView(rarity);filters.addView(valueSort)
+        body.addView(filters)
+        body.addView(content)
+        search.addTextChangedListener(object:android.text.TextWatcher {
             override fun beforeTextChanged(s:CharSequence?,start:Int,count:Int,after:Int) {}
-            override fun onTextChanged(s:CharSequence?,start:Int,before:Int,count:Int) { refresh() }
+            override fun onTextChanged(s:CharSequence?,start:Int,before:Int,count:Int) { refreshGrid() }
             override fun afterTextChanged(s:android.text.Editable?) {}
         })
-        refresh()
-        setContentView(scroll)
+        refreshGrid()
+
+        val bottom=LinearLayout(this).apply {
+            orientation=LinearLayout.VERTICAL
+            setPadding(dp(18),dp(12),dp(18),dp(18))
+            background=GradientDrawable().apply { setColor(Color.rgb(247,247,249));cornerRadii=floatArrayOf(dp(24).toFloat(),dp(24).toFloat(),dp(24).toFloat(),dp(24).toFloat(),0f,0f,0f,0f) }
+            elevation=dp(8).toFloat()
+        }
+        bottom.addView(selectedText)
+        bottom.addView(space(10))
+        bottom.addView(done,LinearLayout.LayoutParams(-1,dp(48)))
+        done.setOnClickListener { Toast.makeText(this,if(selected.isEmpty()) "اختار عنصر الأول" else "تم اختيار "+selected.size+" عنصر",Toast.LENGTH_SHORT).show() }
+        pageRoot.addView(scroll,LinearLayout.LayoutParams(-1,0,1f))
+        pageRoot.addView(bottom)
+        setContentView(pageRoot)
     }
 
     private fun showBuildPlanner() {
