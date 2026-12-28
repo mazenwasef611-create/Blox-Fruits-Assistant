@@ -115,6 +115,28 @@ class MainActivity : Activity() {
         root.addView(rec)
         root.addView(space(20))
 
+        root.addView(section("ISLAND GALLERY", "دليل الجزر بالصور"))
+        val gallery = card(panel, 18)
+        gallery.addView(label("اختَر الجزيرة لمعاينة شكلها ومكانها ضمن البحر الثاني.", 12f, muted))
+        gallery.addView(islandRow(
+            Triple("Kingdom of Rose", "700–875", "rose"),
+            Triple("Green Zone", "875–950", "green")
+        ))
+        gallery.addView(islandRow(
+            Triple("Graveyard", "950–1000", "graveyard"),
+            Triple("Snow Mountain", "1000–1100", "snow")
+        ))
+        gallery.addView(islandRow(
+            Triple("Hot and Cold", "1100–1250", "hotcold"),
+            Triple("Cursed Ship", "1250–1350", "ship")
+        ))
+        gallery.addView(islandRow(
+            Triple("Ice Castle", "1350–1425", "ice"),
+            Triple("Forgotten Island", "1425–1500", "forgotten")
+        ))
+        root.addView(gallery)
+        root.addView(space(20))
+
         root.addView(section("DAILY CHECKLIST", "قائمة جلسة اللعب").apply { tag = "daily_checklist_section" })
         val checklist = card(panel, 18)
         checklist.addView(label("علّم على الخطوات التي أنهيتها بنفسك.", 12f, muted))
@@ -197,7 +219,7 @@ class MainActivity : Activity() {
         layoutParams = LinearLayout.LayoutParams(-2,-2).apply { bottomMargin=dp(5) }
     }
 
-    private inner class IslandArtView(context: android.content.Context, private val kind:String): View(context) {
+    private inner class IslandArtView(context: android.content.Context, private val kind:String, private val artHeight:Int = 176): View(context) {
         private val p=Paint(Paint.ANTI_ALIAS_FLAG)
         private fun fill(c:Canvas,color:Int){p.color=color;p.style=Paint.Style.FILL;p.shader=null}
         private fun oval(c:Canvas,color:Int,l:Float,t:Float,r:Float,b:Float){fill(c,color);c.drawOval(l,t,r,b,p)}
@@ -273,7 +295,37 @@ class MainActivity : Activity() {
             p.color=Color.argb(130,255,225,161);p.strokeWidth=2f;p.style=Paint.Style.STROKE;c.drawLine(35f,143f,116f,151f,p);c.drawLine(258f,151f,333f,139f,p);p.style=Paint.Style.FILL
             c.restore()
         }
-        override fun onMeasure(w:Int,h:Int){setMeasuredDimension(MeasureSpec.getSize(w),dp(176))}
+        override fun onMeasure(w:Int,h:Int){setMeasuredDimension(MeasureSpec.getSize(w),dp(artHeight))}
+    }
+
+
+    private fun islandRow(first: Triple<String,String,String>, second: Triple<String,String,String>): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.TOP
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) }
+        }
+        fun tile(item: Triple<String,String,String>): View {
+            val tile = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(7), dp(7), dp(7), dp(8))
+                background = GradientDrawable().apply {
+                    setColor(Color.rgb(10, 22, 40))
+                    cornerRadius = dp(13).toFloat()
+                    setStroke(dp(1), Color.rgb(38, 91, 133))
+                }
+                layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply {
+                    marginStart = dp(3); marginEnd = dp(3)
+                }
+            }
+            tile.addView(IslandArtView(this, item.third, 100))
+            tile.addView(label(item.first, 12f, white, true))
+            tile.addView(label("Lv. " + item.second, 10f, cyan, true))
+            return tile
+        }
+        row.addView(tile(first))
+        row.addView(tile(second))
+        return row
     }
 
     private fun editProfile() {
