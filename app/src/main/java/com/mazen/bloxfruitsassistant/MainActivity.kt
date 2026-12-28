@@ -291,6 +291,15 @@ class MainActivity : Activity() {
             if (target != null) scroll.post { scroll.smoothScrollTo(0, target.top) }
         })
         root.addView(quick)
+        root.addView(space(20))
+
+        root.addView(section("BUILD LAB", "معمل توزيع نقاط الإحصائيات"))
+        val buildCard = card(panel, 18)
+        buildCard.addView(label("احسب توزيع النقاط غير الموزعة حسب أسلوب لعبك بدل التخمين.", 12f, muted))
+        buildCard.addView(space(8))
+        buildCard.addView(actionButton("افتح حاسبة توزيع النقاط", true) { showBuildPlanner() })
+        buildCard.addView(label("القوالب اقتراحات عامة وليست Build إلزامية؛ عدّلها حسب سلاحك وطريقة لعبك.", 10f, muted))
+        root.addView(buildCard)
         root.addView(space(16))
 
         val note = card(Color.rgb(39, 31, 25), 15)
@@ -580,6 +589,60 @@ class MainActivity : Activity() {
             }
         }.start()
         return frame
+    }
+
+    private fun showBuildPlanner() {
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(8), dp(18), 0)
+        }
+        val pointsInput = EditText(this).apply {
+            hint = "عدد النقاط غير الموزعة"
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER
+            setTextColor(white)
+        }
+        val buildSpinner = Spinner(this).apply {
+            adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_dropdown_item,
+                arrayOf("Fruit Main • فاكهة", "Sword Main • سيف", "Balanced • متوازن"))
+        }
+        box.addView(label("النقاط المتاحة", 13f, muted, true))
+        box.addView(pointsInput)
+        box.addView(space(8))
+        box.addView(label("نوع البناء المقترح", 13f, muted, true))
+        box.addView(buildSpinner)
+        val result = label("أدخل عدد النقاط ثم اضغط احسب.", 14f, cyan, true)
+        box.addView(space(10))
+        box.addView(result)
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Stat Build Calculator")
+            .setView(box)
+            .setPositiveButton("احسب", null)
+            .setNegativeButton("إغلاق", null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val points = pointsInput.text.toString().toIntOrNull()
+                if (points == null || points <= 0) {
+                    pointsInput.error = "أدخل عدد نقاط صحيح"
+                    return@setOnClickListener
+                }
+                val allocation = when (buildSpinner.selectedItemPosition) {
+                    0 -> Triple(35, 25, 40)
+                    1 -> Triple(30, 30, 40)
+                    else -> Triple(34, 33, 33)
+                }
+                val melee = points * allocation.first / 100
+                val defense = points * allocation.second / 100
+                val third = points - melee - defense
+                val thirdName = when (buildSpinner.selectedItemPosition) {
+                    0 -> "Blox Fruit"
+                    1 -> "Sword"
+                    else -> "Third stat (اختره بنفسك)"
+                }
+                result.text = "Melee: $melee نقطة\\nDefense: $defense نقطة\\n$thirdName: $third نقطة\\n\\nالإجمالي: ${melee + defense + third} / $points"
+            }
+        }
+        dialog.show()
     }
 
     private fun editProfile() {
