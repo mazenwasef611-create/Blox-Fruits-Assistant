@@ -18,6 +18,6 @@ jobs:
         run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Blox-Fruits-Assistant-v1.6
+          name: Blox-Fruits-Assistant-v1.7
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
