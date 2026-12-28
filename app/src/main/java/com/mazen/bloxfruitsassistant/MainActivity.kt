@@ -77,6 +77,10 @@ class MainActivity : Activity() {
         brand.addView(label("Blox Fruits", 30f, white, true))
         brand.addView(label("مساعدك الذكي للتقدم", 13f, muted))
         top.addView(brand)
+        top.addView(actionButton("⚔ BF", true, 48) {
+            val target = root.findViewWithTag<View>("smart_grinding_section")
+            if (target != null) scroll.post { scroll.smoothScrollTo(0, target.top) }
+        }.apply { layoutParams = LinearLayout.LayoutParams(dp(76), dp(48)).apply { marginEnd = dp(7) } })
         top.addView(actionButton("⚙", false, 48) { showSettings() }.apply { layoutParams = LinearLayout.LayoutParams(dp(52), dp(48)) })
         root.addView(top)
         root.addView(space(18))
@@ -94,7 +98,7 @@ class MainActivity : Activity() {
         root.addView(hero)
         root.addView(space(22))
 
-        root.addView(section("SMART GRINDING", "خطة التدريب الذكية"))
+        root.addView(section("SMART GRINDING", "خطة التدريب الذكية").apply { tag = "smart_grinding_section" })
         val recData = recommendation()
         val rec = card(panel, 18)
         rec.addView(label("أفضل مكان تبدأ منه حسب مستواك", 11f, green, true))
