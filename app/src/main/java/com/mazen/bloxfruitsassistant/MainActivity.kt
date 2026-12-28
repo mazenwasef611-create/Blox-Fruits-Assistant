@@ -112,8 +112,11 @@ class MainActivity : Activity() {
             return when (level) {
                 in 700..724 -> Quad("Kingdom of Rose", "Raiders  •  Quest level 700", "مهمة مناسبة لنطاق مستواك الحالي. Mercenary تصبح متاحة عند المستوى 725.", "NEXT UNLOCK  •  MERCENARY AT 725")
                 in 725..774 -> Quad("Kingdom of Rose", "Mercenary  •  Quest level 725", "انتقل إلى مهمة Mercenary بعد فتحها؛ راجع لوحة المهام داخل اللعبة للتأكد من المتطلبات الحالية.", "CURRENT RANGE  •  725–774")
-                in 775..874 -> Quad("Kingdom of Rose", "Swan Pirates  •  Quest level 775", "مهمة ضمن نطاق مستواك في هذا الجزء من Second Sea.", "CURRENT RANGE  •  775–874")
-                in 875..2600 -> Quad("Kingdom of Rose", "Factory Staff  •  Quest level 875", "اختيار تالٍ عند الوصول إلى هذا النطاق. تأكد من المهمة المتاحة داخل اللعبة.", "CURRENT RANGE  •  875+")
+                in 775..799 -> Quad("Kingdom of Rose", "Swan Pirates  •  Quest level 775", "مهمة ضمن نطاق مستواك في هذا الجزء من Second Sea.", "NEXT UNLOCK  •  FACTORY STAFF AT 800")
+                in 800..874 -> Quad("Kingdom of Rose", "Factory Staff  •  Quest level 800", "مهمة ضمن نطاق مستواك في هذا الجزء من Second Sea.", "NEXT UNLOCK  •  MARINE LIEUTENANT AT 875")
+                in 875..899 -> Quad("Kingdom of Rose", "Marine Lieutenant  •  Quest level 875", "مهمة ضمن نطاق مستواك في هذا الجزء من Second Sea.", "NEXT UNLOCK  •  MARINE CAPTAIN AT 900")
+                in 900..949 -> Quad("Kingdom of Rose", "Marine Captain  •  Quest level 900", "مهمة ضمن نطاق مستواك في هذا الجزء من Second Sea.", "NEXT UNLOCK  •  ZOMBIE AT 950")
+                in 950..2600 -> Quad("Graveyard", "Zombie  •  Quest level 950", "مهمة ضمن نطاق مستواك؛ تحقق من موقع المهمة ومتطلباتها داخل اللعبة.", "CURRENT ROUTE")
                 else -> Quad("Second Sea", "راجع لوحة المهام", "حدّث العالم أو المستوى إذا كانت بيانات ملفك غير صحيحة.", "PROFILE CHECK")
             }
         }
