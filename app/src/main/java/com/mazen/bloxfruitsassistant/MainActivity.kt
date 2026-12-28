@@ -77,10 +77,10 @@ class MainActivity : Activity() {
         brand.addView(label("Blox Fruits", 30f, white, true))
         brand.addView(label("مساعدك الذكي للتقدم", 13f, muted))
         top.addView(brand)
-        top.addView(actionButton("⚔ BF", true, 48) {
+        top.addView(actionButton("⚔ Blox Fruits", true, 52) {
             val target = root.findViewWithTag<View>("smart_grinding_section")
             if (target != null) scroll.post { scroll.smoothScrollTo(0, target.top) }
-        }.apply { layoutParams = LinearLayout.LayoutParams(dp(76), dp(48)).apply { marginEnd = dp(7) } })
+        }.apply { textSize = 15f; layoutParams = LinearLayout.LayoutParams(dp(132), dp(52)).apply { marginEnd = dp(7) } })
         top.addView(actionButton("⚙", false, 48) { showSettings() }.apply { layoutParams = LinearLayout.LayoutParams(dp(52), dp(48)) })
         root.addView(top)
         root.addView(space(18))
