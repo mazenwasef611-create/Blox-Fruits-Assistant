@@ -113,7 +113,7 @@ class MainActivity : Activity() {
                 in 700..724 -> Quad("Kingdom of Rose", "Raiders  •  Quest level 700", "مهمة مناسبة لنطاق مستواك الحالي. Mercenary تصبح متاحة عند المستوى 725.", "NEXT UNLOCK  •  MERCENARY AT 725")
                 in 725..774 -> Quad("Kingdom of Rose", "Mercenary  •  Quest level 725", "انتقل إلى مهمة Mercenary بعد فتحها؛ راجع لوحة المهام داخل اللعبة للتأكد من المتطلبات الحالية.", "CURRENT RANGE  •  725–774")
                 in 775..874 -> Quad("Kingdom of Rose", "Swan Pirates  •  Quest level 775", "مهمة ضمن نطاق مستواك في هذا الجزء من Second Sea.", "CURRENT RANGE  •  775–874")
-                in 875.. ufabet -> Quad("Kingdom of Rose", "Factory Staff  •  Quest level 875", "اختيار تالٍ عند الوصول إلى هذا النطاق. تأكد من المهمة المتاحة داخل اللعبة.", "CURRENT RANGE  •  875+")
+                in 875..2600 -> Quad("Kingdom of Rose", "Factory Staff  •  Quest level 875", "اختيار تالٍ عند الوصول إلى هذا النطاق. تأكد من المهمة المتاحة داخل اللعبة.", "CURRENT RANGE  •  875+")
                 else -> Quad("Second Sea", "راجع لوحة المهام", "حدّث العالم أو المستوى إذا كانت بيانات ملفك غير صحيحة.", "PROFILE CHECK")
             }
         }
@@ -166,10 +166,6 @@ class MainActivity : Activity() {
             addView(label(title, 14f, white, true))
             addView(label(detail, 12f, muted))
         })
-    }
-
-    private fun section(tag: String, title: String) {
-        // Section labels are added by the caller through the helper below.
     }
 
     private fun section(tag: String, title: String): View = LinearLayout(this).apply {
