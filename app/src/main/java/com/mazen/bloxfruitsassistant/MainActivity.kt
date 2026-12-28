@@ -77,7 +77,7 @@ class MainActivity : Activity() {
         brand.addView(label("Blox Fruits", 30f, white, true))
         brand.addView(label("مساعدك الذكي للتقدم", 13f, muted))
         top.addView(brand)
-        top.addView(actionButton("⚔ Blox Fruits", true, 52) {
+        top.addView(actionButton("خطة اللعب", true, 52) {
             val target = root.findViewWithTag<View>("smart_grinding_section")
             if (target != null) scroll.post { scroll.smoothScrollTo(0, target.top) }
         }.apply { textSize = 15f; layoutParams = LinearLayout.LayoutParams(dp(132), dp(52)).apply { marginEnd = dp(7) } })
@@ -102,7 +102,7 @@ class MainActivity : Activity() {
         val recData = recommendation()
         val rec = card(panel, 18)
         rec.addView(label("أفضل مكان تبدأ منه حسب مستواك", 11f, green, true))
-        rec.addView(IslandArtView(this, recData.art))
+        rec.addView(IslandArtView(this, recData.art).apply { contentDescription = "رسم تفصيلي لجزيرة " + recData.island })
         rec.addView(space(10))
         rec.addView(label(recData.island, 23f, white, true))
         rec.addView(label("المهمة: " + recData.quest, 16f, cyan, true))
@@ -111,7 +111,7 @@ class MainActivity : Activity() {
         rec.addView(label(recData.detail, 13f, muted))
         rec.addView(space(8))
         rec.addView(label("📍 " + recData.direction, 12f, white, true))
-        rec.addView(label("الصورة رسم توضيحي للجزيرة وليست لقطة فعلية من اللعبة.", 10f, muted))
+        rec.addView(label("رسم فني أصلي للمنطقة — ليس لقطة شاشة من اللعبة.", 10f, muted))
         root.addView(rec)
         root.addView(space(20))
 
@@ -145,7 +145,7 @@ class MainActivity : Activity() {
         note.addView(label("التطبيق Companion معلوماتي: لا يغيّر Roblox، ولا ينفّذ اللعب تلقائيًا، ولا يقرأ ذاكرة اللعبة. قد تتغير المهام بعد تحديثات اللعبة؛ تحقق دائمًا من لوحة المهام داخلها.", 12f, Color.rgb(231, 211, 184)))
         root.addView(note)
         root.addView(space(20))
-        root.addView(label("BLOX FRUITS ASSISTANT  •  VERSION 1.5", 10f, muted, true).apply { gravity = Gravity.CENTER })
+        root.addView(label("BLOX FRUITS ASSISTANT  •  VERSION 1.8", 10f, muted, true).apply { gravity = Gravity.CENTER })
         setContentView(scroll)
     }
 
@@ -193,42 +193,82 @@ class MainActivity : Activity() {
     }
 
     private inner class IslandArtView(context: android.content.Context, private val kind:String): View(context) {
-        private val paint=Paint(Paint.ANTI_ALIAS_FLAG)
-        override fun onDraw(canvas:Canvas) {
-            super.onDraw(canvas)
-            canvas.save()
-            canvas.scale(width/320f,height/150f)
-            val colors=when(kind) {
-                "snow","ice" -> intArrayOf(Color.rgb(24,70,112),Color.rgb(117,190,225))
-                "hotcold" -> intArrayOf(Color.rgb(38,49,83),Color.rgb(194,85,57))
-                "ship" -> intArrayOf(Color.rgb(21,31,62),Color.rgb(94,79,125))
-                "green" -> intArrayOf(Color.rgb(17,69,70),Color.rgb(75,151,108))
-                "graveyard" -> intArrayOf(Color.rgb(34,42,75),Color.rgb(108,104,136))
-                "forgotten" -> intArrayOf(Color.rgb(19,68,83),Color.rgb(57,151,146))
-                "third" -> intArrayOf(Color.rgb(39,42,105),Color.rgb(130,94,177))
-                else -> intArrayOf(Color.rgb(22,56,96),Color.rgb(70,131,172))
+        private val p=Paint(Paint.ANTI_ALIAS_FLAG)
+        private fun fill(c:Canvas,color:Int){p.color=color;p.style=Paint.Style.FILL;p.shader=null}
+        private fun oval(c:Canvas,color:Int,l:Float,t:Float,r:Float,b:Float){fill(c,color);c.drawOval(l,t,r,b,p)}
+        private fun rect(c:Canvas,color:Int,l:Float,t:Float,r:Float,b:Float){fill(c,color);c.drawRect(l,t,r,b,p)}
+        private fun poly(c:Canvas,color:Int,vararg pts:Float){fill(c,color);val path=Path();path.moveTo(pts[0],pts[1]);var i=2;while(i<pts.size){path.lineTo(pts[i],pts[i+1]);i+=2};path.close();c.drawPath(path,p)}
+        override fun onDraw(c:Canvas) {
+            super.onDraw(c); val sx=width/360f;val sy=height/176f;c.save();c.scale(sx,sy)
+            val palette=when(kind){
+                "snow","ice"->intArrayOf(Color.rgb(25,66,112),Color.rgb(132,198,229),Color.rgb(215,237,246))
+                "hotcold"->intArrayOf(Color.rgb(37,45,83),Color.rgb(218,112,70),Color.rgb(245,185,104))
+                "ship"->intArrayOf(Color.rgb(23,30,64),Color.rgb(101,92,142),Color.rgb(182,172,202))
+                "green"->intArrayOf(Color.rgb(16,68,78),Color.rgb(79,157,139),Color.rgb(157,205,160))
+                "graveyard"->intArrayOf(Color.rgb(29,39,70),Color.rgb(101,102,139),Color.rgb(177,171,191))
+                "forgotten"->intArrayOf(Color.rgb(14,70,91),Color.rgb(63,157,157),Color.rgb(164,211,188))
+                "third"->intArrayOf(Color.rgb(35,40,104),Color.rgb(119,102,177),Color.rgb(202,174,214))
+                else->intArrayOf(Color.rgb(23,57,100),Color.rgb(82,143,186),Color.rgb(183,213,225))
             }
-            paint.shader=LinearGradient(0f,0f,320f,150f,colors[0],colors[1],Shader.TileMode.CLAMP)
-            canvas.drawRoundRect(0f,0f,320f,150f,22f,22f,paint)
-            paint.shader=null
-            paint.color=Color.argb(65,120,220,255)
-            for(i in 0..4) canvas.drawOval((i*78-20).toFloat(),112f+(i%2)*10,(i*78+72).toFloat(),124f+(i%2)*10,paint)
-            paint.color=Color.rgb(31,105,92)
-            canvas.drawPath(Path().apply { moveTo(35f,112f);quadTo(92f,84f,142f,99f);quadTo(224f,77f,287f,111f);quadTo(253f,137f,72f,132f);close() },paint)
-            paint.color=if(kind=="snow"||kind=="ice") Color.rgb(211,235,244) else if(kind=="hotcold") Color.rgb(192,83,54) else Color.rgb(65,151,104)
-            canvas.drawOval(58f,88f,260f,126f,paint)
-            when(kind) {
-                "snow","ice" -> { paint.color=Color.rgb(231,245,250); canvas.drawPath(Path().apply { moveTo(110f,103f);lineTo(160f,24f);lineTo(213f,103f);close() },paint) }
-                "ship" -> { paint.color=Color.rgb(39,31,43);canvas.drawRect(120f,52f,215f,100f,paint);paint.color=Color.WHITE;canvas.drawRect(162f,20f,166f,57f,paint);canvas.drawPath(Path().apply { moveTo(168f,24f);lineTo(207f,53f);lineTo(168f,53f);close() },paint) }
-                "hotcold" -> { paint.color=Color.rgb(244,111,54);canvas.drawOval(83f,85f,138f,125f,paint);paint.color=Color.rgb(191,225,240);canvas.drawOval(185f,83f,242f,122f,paint) }
-                "graveyard" -> { paint.color=Color.rgb(190,197,212);for(x in listOf(112f,151f,192f)) canvas.drawRoundRect(x,77f,x+13f,111f,5f,5f,paint) }
-                else -> { paint.color=Color.rgb(221,192,155);canvas.drawRect(137f,59f,185f,107f,paint);paint.color=Color.rgb(240,208,151);canvas.drawRect(153f,38f,169f,65f,paint);if(kind=="green"||kind=="forgotten"){paint.color=Color.rgb(29,111,75);canvas.drawCircle(82f,80f,23f,paint);canvas.drawCircle(240f,80f,27f,paint)} }
+            p.shader=LinearGradient(0f,0f,0f,176f,palette[0],palette[1],Shader.TileMode.CLAMP);c.drawRect(0f,0f,360f,176f,p);p.shader=null
+            oval(c,Color.rgb(255,226,164),275f,18f,315f,58f)
+            // distant clouds
+            for(x in listOf(38f,168f,300f)){oval(c,Color.argb(100,245,250,255),x,32f,x+45,43f);oval(c,Color.argb(100,245,250,255),x+13,24f,x+57,43f)}
+            // sea and layered waves
+            rect(c,Color.rgb(18,93,132),0f,112f,360f,176f)
+            for(i in 0..5){p.color=Color.argb(65,178,238,255);p.strokeWidth=2.2f;p.style=Paint.Style.STROKE;c.drawArc(i*68f-18,119f+(i%2)*13, i*68f+62,134f+(i%2)*13,190f,150f,false,p)};p.style=Paint.Style.FILL
+            // island silhouette
+            oval(c,Color.rgb(37,91,78),26f,94f,338f,157f)
+            when(kind){
+                "snow","ice"->{
+                    poly(c,Color.rgb(82,132,158),90f,119f,170f,25f,250f,119f)
+                    poly(c,Color.rgb(229,244,250),170f,25f,151f,61f,170f,55f,187f,64f)
+                    poly(c,Color.rgb(57,103,129),210f,121f,268f,58f,323f,121f)
+                    poly(c,Color.rgb(238,248,252),268f,58f,252f,83f,270f,78f,286f,93f)
+                    rect(c,Color.rgb(117,83,65),150f,103f,190f,137f)
+                }
+                "ship"->{
+                    poly(c,Color.rgb(43,35,53),80f,112f,295f,112f,267f,143f,115f,143f)
+                    rect(c,Color.rgb(225,215,194),178f,38f,182f,115f)
+                    poly(c,Color.rgb(237,232,215),184f,43f,249f,92f,184f,92f)
+                    poly(c,Color.rgb(194,205,220),174f,55f,126f,91f,174f,91f)
+                    rect(c,Color.rgb(111,76,60),112f,103f,260f,116f)
+                }
+                "hotcold"->{
+                    poly(c,Color.rgb(126,67,51),30f,125f,95f,62f,155f,125f)
+                    oval(c,Color.rgb(245,111,53),70f,80f,113f,119f)
+                    poly(c,Color.rgb(169,207,224),211f,123f,260f,65f,320f,123f)
+                    poly(c,Color.rgb(240,247,250),260f,65f,246f,89f,267f,82f,282f,99f)
+                }
+                "graveyard"->{
+                    rect(c,Color.rgb(72,66,92),90f,76f,270f,130f)
+                    for(x in listOf(112f,155f,198f,241f)){rect(c,Color.rgb(184,190,205),x,77f,x+12,111f);oval(c,Color.rgb(184,190,205),x,70f,x+12,84f)}
+                    rect(c,Color.rgb(44,52,75),0f,128f,360f,176f)
+                }
+                "green","forgotten"->{
+                    rect(c,Color.rgb(151,111,78),143f,69f,217f,128f)
+                    poly(c,Color.rgb(93,57,51),132f,72f,180f,37f,229f,72f)
+                    rect(c,Color.rgb(235,195,126),169f,92f,190f,128f)
+                    for(x in listOf(65f,290f)){rect(c,Color.rgb(93,69,45),x,77f,x+8,132f);oval(c,Color.rgb(35,126,83),x-23,49f,x+31,101f);oval(c,Color.rgb(49,151,91),x-15,36f,x+35,88f)}
+                }
+                "third"->{
+                    poly(c,Color.rgb(104,76,139),55f,127f,115f,62f,172f,127f)
+                    poly(c,Color.rgb(73,58,119),183f,127f,252f,43f,325f,127f)
+                    rect(c,Color.rgb(185,157,201),151f,80f,209f,130f)
+                    poly(c,Color.rgb(219,194,219),141f,82f,180f,53f,219f,82f)
+                }
+                else->{
+                    rect(c,Color.rgb(167,126,88),137f,76f,223f,130f)
+                    poly(c,Color.rgb(106,63,56),126f,78f,180f,42f,234f,78f)
+                    rect(c,Color.rgb(237,198,135),170f,94f,190f,130f)
+                    for(x in listOf(55f,302f)){rect(c,Color.rgb(105,70,43),x,78f,x+7,134f);oval(c,Color.rgb(38,126,78),x-21,49f,x+29,101f)}
+                }
             }
-            paint.color=Color.argb(180,255,255,255)
-            canvas.drawCircle(42f,31f,10f,paint);canvas.drawCircle(56f,31f,13f,paint);canvas.drawCircle(70f,33f,9f,paint)
-            canvas.restore()
+            // foreground shore highlights and decorative palms
+            p.color=Color.argb(130,255,225,161);p.strokeWidth=2f;p.style=Paint.Style.STROKE;c.drawLine(35f,143f,116f,151f,p);c.drawLine(258f,151f,333f,139f,p);p.style=Paint.Style.FILL
+            c.restore()
         }
-        override fun onMeasure(w:Int,h:Int) { setMeasuredDimension(MeasureSpec.getSize(w),dp(150)) }
+        override fun onMeasure(w:Int,h:Int){setMeasuredDimension(MeasureSpec.getSize(w),dp(176))}
     }
 
     private fun editProfile() {
