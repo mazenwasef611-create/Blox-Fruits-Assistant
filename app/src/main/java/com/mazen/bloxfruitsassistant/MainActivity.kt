@@ -13,6 +13,8 @@ import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.Gravity
 import android.view.View
 import android.widget.ArrayAdapter
@@ -70,7 +72,48 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         loadProfile()
-        render()
+        showWelcomeScreen()
+    }
+
+    private fun showWelcomeScreen() {
+        window.statusBarColor = Color.rgb(5, 15, 34)
+        window.navigationBarColor = Color.rgb(5, 15, 34)
+        val splash = android.widget.FrameLayout(this).apply {
+            setBackground(GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.rgb(4, 13, 31), Color.rgb(8, 43, 78), Color.rgb(5, 17, 39))))
+        }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(28), dp(30), dp(28), dp(30))
+        }
+        val logo = android.widget.ImageView(this).apply {
+            setImageResource(com.mazen.bloxfruitsassistant.R.drawable.ic_bfa)
+            scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            layoutParams = LinearLayout.LayoutParams(dp(184), dp(184)).apply { bottomMargin = dp(22) }
+            elevation = dp(12).toFloat()
+        }
+        content.addView(logo)
+        content.addView(label("BLOX FRUITS", 29f, white, true).apply { gravity = Gravity.CENTER; letterSpacing = 0.10f })
+        content.addView(label("ASSISTANT", 17f, cyan, true).apply { gravity = Gravity.CENTER; letterSpacing = 0.24f })
+        content.addView(space(12))
+        content.addView(label("مغامرتك تبدأ من هنا", 15f, Color.rgb(203, 220, 240), true).apply { gravity = Gravity.CENTER })
+        content.addView(space(34))
+        val loading = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+            isIndeterminate = true
+            indeterminateTintList = android.content.res.ColorStateList.valueOf(cyan)
+            layoutParams = LinearLayout.LayoutParams(dp(150), dp(4))
+        }
+        content.addView(loading)
+        content.addView(space(12))
+        content.addView(label("PREPARING YOUR ADVENTURE", 9f, muted, true).apply { gravity = Gravity.CENTER; letterSpacing = 0.16f })
+        splash.addView(content, android.widget.FrameLayout.LayoutParams(-1, -1))
+        content.alpha = 0f
+        content.scaleX = 0.94f
+        content.scaleY = 0.94f
+        setContentView(splash)
+        content.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(550).start()
+        Handler(Looper.getMainLooper()).postDelayed({ render() }, 1500)
     }
 
     override fun onResume() {
@@ -255,7 +298,7 @@ class MainActivity : Activity() {
         note.addView(label("التطبيق Companion معلوماتي: لا يغيّر Roblox، ولا ينفّذ اللعب تلقائيًا، ولا يقرأ ذاكرة اللعبة. قد تتغير المهام بعد تحديثات اللعبة؛ تحقق دائمًا من لوحة المهام داخلها.", 12f, Color.rgb(231, 211, 184)))
         root.addView(note)
         root.addView(space(20))
-        root.addView(label("BLOX FRUITS ASSISTANT  •  VERSION 1.9", 10f, muted, true).apply { gravity = Gravity.CENTER })
+        root.addView(label("BLOX FRUITS ASSISTANT  •  VERSION 2.0.1", 10f, muted, true).apply { gravity = Gravity.CENTER })
         setContentView(scroll)
     }
 
