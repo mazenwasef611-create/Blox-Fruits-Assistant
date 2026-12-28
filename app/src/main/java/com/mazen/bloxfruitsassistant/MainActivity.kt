@@ -136,7 +136,7 @@ class MainActivity : Activity() {
             Triple("Prison", "190–250", "prison")
         ))
         gallery.addView(islandRow(
-            Triple("Colosseum", "225–300", "colosseum"),
+            Triple("Colosseum", "250–300", "colosseum"),
             Triple("Magma Village", "300–375", "magma")
         ))
         gallery.addView(islandRow(
@@ -187,7 +187,7 @@ class MainActivity : Activity() {
         ))
         gallery.addView(islandRow(
             Triple("Castle on the Sea", "مركز آمن", "castle"),
-            Triple("Sea of Treats", "2075–2450", "treats")
+            Triple("Mirage Island", "جزيرة خاصة", "mirage")
         ))
         root.addView(gallery)
         root.addView(space(20))
@@ -296,7 +296,7 @@ class MainActivity : Activity() {
                 "marine","port"->intArrayOf(Color.rgb(26,60,102),Color.rgb(87,145,190),Color.rgb(182,209,229))
                 "sky","skyupper"->intArrayOf(Color.rgb(55,77,145),Color.rgb(144,173,224),Color.rgb(225,226,246))
                 "submerged","underwater"->intArrayOf(Color.rgb(9,57,93),Color.rgb(27,135,158),Color.rgb(112,206,199))
-                "hub"->intArrayOf(Color.rgb(26,60,102),Color.rgb(87,145,190),Color.rgb(182,209,229))
+                "hub","mirage"->intArrayOf(Color.rgb(26,60,102),Color.rgb(87,145,190),Color.rgb(182,209,229))
                 "prison","haunted"->intArrayOf(Color.rgb(30,34,58),Color.rgb(91,94,124),Color.rgb(174,171,184))
                 "colosseum"->intArrayOf(Color.rgb(91,56,49),Color.rgb(184,126,88),Color.rgb(235,195,142))
                 "underwater"->intArrayOf(Color.rgb(9,57,93),Color.rgb(27,135,158),Color.rgb(112,206,199))
@@ -374,7 +374,7 @@ class MainActivity : Activity() {
                     rect(c,Color.rgb(223,194,143),171f,98f,190f,133f)
                     for(x in listOf(128f,225f)){rect(c,Color.rgb(79,91,108),x,91f,x+18f,112f)}
                 }
-                "sky"->{
+                "sky","skyupper"->{
                     poly(c,Color.rgb(193,190,175),30f,130f,180f,68f,330f,130f)
                     oval(c,Color.rgb(229,232,245),135f,46f,225f,104f)
                     rect(c,Color.rgb(190,176,145),155f,93f,205f,129f)
