@@ -88,7 +88,7 @@ class MainActivity : Activity() {
             setPadding(dp(28), dp(30), dp(28), dp(30))
         }
         val logo = android.widget.ImageView(this).apply {
-            setImageResource(com.mazen.bloxfruitsassistant.R.drawable.ic_bfa)
+            setImageResource(com.mazen.bloxfruitsassistant.R.drawable.luffy_icon)
             scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
             layoutParams = LinearLayout.LayoutParams(dp(184), dp(184)).apply { bottomMargin = dp(22) }
             elevation = dp(12).toFloat()
@@ -343,7 +343,7 @@ class MainActivity : Activity() {
             setStroke(dp(1), Color.rgb(48, 145, 190))
         }
         val mark = android.widget.ImageView(this@MainActivity).apply {
-            setImageResource(R.drawable.ic_bfa)
+            setImageResource(R.drawable.luffy_icon)
             scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
             contentDescription = "شعار الجمجمة والفاكهة"
             layoutParams = LinearLayout.LayoutParams(dp(42), dp(42)).apply { marginEnd = dp(9) }
