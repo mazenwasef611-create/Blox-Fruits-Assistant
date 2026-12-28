@@ -118,7 +118,7 @@ class MainActivity : Activity() {
         root.addView(section("ISLAND GALLERY", "دليل الجزر بالصور"))
         val gallery = card(panel, 18)
         gallery.addView(label("العالم الأول • FIRST SEA", 13f, cyan, true))
-        gallery.addView(label("جزر البداية حتى المستوى 700", 11f, muted))
+        gallery.addView(label("من المستوى 1 إلى 700 • تشمل الجزر العلوية", 11f, muted))
         gallery.addView(islandRow(
             Triple("Starter Island", "1–10", "starter"),
             Triple("Jungle", "10–30", "jungle")
@@ -132,7 +132,7 @@ class MainActivity : Activity() {
             Triple("Marine Fortress", "120–150", "marine")
         ))
         gallery.addView(islandRow(
-            Triple("Skylands", "150–200", "sky"),
+            Triple("Skylands (Lower)", "150–190", "sky"),
             Triple("Prison", "190–250", "prison")
         ))
         gallery.addView(islandRow(
@@ -141,7 +141,11 @@ class MainActivity : Activity() {
         ))
         gallery.addView(islandRow(
             Triple("Underwater City", "375–450", "underwater"),
-            Triple("Fountain City", "625–700", "fountain")
+            Triple("Upper Skylands", "450–625", "skyupper")
+        ))
+        gallery.addView(islandRow(
+            Triple("Fountain City", "625–700", "fountain"),
+            Triple("Middle Town", "مركز آمن", "hub")
         ))
         gallery.addView(space(12))
         gallery.addView(label("العالم الثاني • SECOND SEA", 13f, cyan, true))
@@ -179,7 +183,11 @@ class MainActivity : Activity() {
         ))
         gallery.addView(islandRow(
             Triple("Tiki Outpost", "2450–2600", "tiki"),
-            Triple("Castle on the Sea", "مركز آمن", "castle")
+            Triple("Submerged Island", "2600–2800", "submerged")
+        ))
+        gallery.addView(islandRow(
+            Triple("Castle on the Sea", "مركز آمن", "castle"),
+            Triple("Sea of Treats", "2075–2450", "treats")
         ))
         root.addView(gallery)
         root.addView(space(20))
@@ -286,7 +294,9 @@ class MainActivity : Activity() {
                 "desert","magma"->intArrayOf(Color.rgb(88,48,37),Color.rgb(191,105,61),Color.rgb(239,184,112))
                 "frozen"->intArrayOf(Color.rgb(38,73,116),Color.rgb(126,185,221),Color.rgb(222,239,247))
                 "marine","port"->intArrayOf(Color.rgb(26,60,102),Color.rgb(87,145,190),Color.rgb(182,209,229))
-                "sky"->intArrayOf(Color.rgb(55,77,145),Color.rgb(144,173,224),Color.rgb(225,226,246))
+                "sky","skyupper"->intArrayOf(Color.rgb(55,77,145),Color.rgb(144,173,224),Color.rgb(225,226,246))
+                "submerged","underwater"->intArrayOf(Color.rgb(9,57,93),Color.rgb(27,135,158),Color.rgb(112,206,199))
+                "hub"->intArrayOf(Color.rgb(26,60,102),Color.rgb(87,145,190),Color.rgb(182,209,229))
                 "prison","haunted"->intArrayOf(Color.rgb(30,34,58),Color.rgb(91,94,124),Color.rgb(174,171,184))
                 "colosseum"->intArrayOf(Color.rgb(91,56,49),Color.rgb(184,126,88),Color.rgb(235,195,142))
                 "underwater"->intArrayOf(Color.rgb(9,57,93),Color.rgb(27,135,158),Color.rgb(112,206,199))
@@ -358,7 +368,7 @@ class MainActivity : Activity() {
                     poly(c,Color.rgb(207,235,246),115f,48f,99f,76f,119f,68f,138f,82f)
                     rect(c,Color.rgb(110,84,70),210f,91f,257f,135f)
                 }
-                "marine","port","castle"->{
+                "marine","port","castle","hub"->{
                     rect(c,Color.rgb(129,115,105),116f,76f,244f,133f)
                     poly(c,Color.rgb(89,82,88),101f,78f,180f,34f,259f,78f)
                     rect(c,Color.rgb(223,194,143),171f,98f,190f,133f)
@@ -379,7 +389,7 @@ class MainActivity : Activity() {
                     oval(c,Color.rgb(77,60,56),112f,75f,248f,130f)
                     for(x in listOf(112f,145f,178f,211f,244f)){rect(c,Color.rgb(212,170,118),x,83f,x+8f,118f)}
                 }
-                "underwater"->{
+                "underwater","submerged"->{
                     oval(c,Color.rgb(26,115,145),65f,55f,130f,110f)
                     oval(c,Color.rgb(36,146,166),250f,66f,310f,118f)
                     rect(c,Color.rgb(81,132,126),140f,86f,218f,134f)
