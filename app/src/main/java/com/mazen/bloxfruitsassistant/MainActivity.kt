@@ -333,16 +333,30 @@ class MainActivity : Activity() {
 
     private data class Route(val island:String,val quest:String,val levelRange:String,val detail:String,val direction:String,val art:String)
 
-    private fun brandChip(): View = TextView(this).apply {
-        text = "BFA  •  GAME GUIDE"
-        textSize = 10f
-        letterSpacing = 0.12f
-        setTextColor(cyan)
-        setTypeface(null, Typeface.BOLD)
-        gravity = Gravity.CENTER
-        setPadding(dp(11),dp(7),dp(11),dp(7))
-        background = GradientDrawable().apply { setColor(Color.rgb(13,43,66)); cornerRadius=dp(30).toFloat(); setStroke(dp(1),Color.rgb(35,130,170)) }
-        layoutParams = LinearLayout.LayoutParams(-2,-2).apply { bottomMargin=dp(5) }
+    private fun brandChip(): View = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(7), dp(6), dp(12), dp(6))
+        background = GradientDrawable().apply {
+            setColor(Color.rgb(13, 35, 61))
+            cornerRadius = dp(18).toFloat()
+            setStroke(dp(1), Color.rgb(48, 145, 190))
+        }
+        val mark = android.widget.ImageView(this@MainActivity).apply {
+            setImageResource(R.drawable.ic_bfa)
+            scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+            contentDescription = "شعار الجمجمة والفاكهة"
+            layoutParams = LinearLayout.LayoutParams(dp(42), dp(42)).apply { marginEnd = dp(9) }
+        }
+        addView(mark)
+        addView(TextView(this@MainActivity).apply {
+            text = "BFA  •  PIRATE GUIDE"
+            textSize = 10f
+            letterSpacing = 0.10f
+            setTextColor(cyan)
+            setTypeface(null, Typeface.BOLD)
+        })
+        layoutParams = LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(8) }
     }
 
     private inner class IslandArtView(context: android.content.Context, private val kind:String, private val artHeight:Int = 176): View(context) {
