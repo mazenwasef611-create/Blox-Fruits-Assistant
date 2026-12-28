@@ -6,10 +6,8 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.view.Gravity
 import android.view.View
 import android.widget.ArrayAdapter
@@ -126,11 +124,6 @@ class MainActivity : Activity() {
             render()
             Toast.makeText(this, "تم تحديث بيانات التوصية", Toast.LENGTH_SHORT).show()
         })
-        quick.addView(actionButton("تشغيل المساعد العائم  BF+", false) { enableOverlay() })
-        quick.addView(actionButton("إيقاف المساعد العائم", false) {
-            stopService(Intent(this, OverlayService::class.java))
-            Toast.makeText(this, "تم إيقاف اللوحة العائمة", Toast.LENGTH_SHORT).show()
-        })
         root.addView(quick)
         root.addView(space(16))
 
@@ -204,15 +197,10 @@ class MainActivity : Activity() {
     private fun showSettings() {
         AlertDialog.Builder(this)
             .setTitle("إعدادات المساعد")
-            .setItems(arrayOf("تعديل ملف اللاعب", "تشغيل اللوحة العائمة", "إيقاف اللوحة العائمة", "حول التطبيق")) { _, which ->
+            .setItems(arrayOf("تعديل ملف اللاعب", "حول التطبيق")) { _, which ->
                 when (which) {
                     0 -> editProfile()
-                    1 -> enableOverlay()
-                    2 -> {
-                        stopService(Intent(this, OverlayService::class.java))
-                        Toast.makeText(this, "تم إيقاف اللوحة العائمة", Toast.LENGTH_SHORT).show()
-                    }
-                    3 -> AlertDialog.Builder(this)
+                    1 -> AlertDialog.Builder(this)
                         .setTitle("Blox Fruits Assistant")
                         .setMessage("رفيق معلوماتي لتنظيم تقدمك في Blox Fruits. لا يتحكم في اللعبة ولا يجمع بيانات حسابك.")
                         .setPositiveButton("حسنًا", null).show()
@@ -289,13 +277,4 @@ class MainActivity : Activity() {
     private fun space(height: Int) = View(this).apply { layoutParams = LinearLayout.LayoutParams(1, dp(height)) }
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
-    private fun enableOverlay() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
-            startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
-            Toast.makeText(this, "اسمح بالظهور فوق التطبيقات ثم ارجع واضغط تشغيل", Toast.LENGTH_LONG).show()
-            return
-        }
-        startService(Intent(this, OverlayService::class.java))
-        Toast.makeText(this, "المساعد العائم بدأ", Toast.LENGTH_SHORT).show()
-    }
 }
