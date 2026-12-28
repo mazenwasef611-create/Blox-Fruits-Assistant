@@ -10,9 +10,9 @@ android {
     defaultConfig {
         applicationId 'com.mazen.bloxfruitsassistant'
         minSdk 23
-        targetSdk 28
-        versionCode 3
-        versionName '1.3'
+        targetSdk 35
+        versionCode 4
+        versionName '1.4'
     }
 
     signingConfigs {
