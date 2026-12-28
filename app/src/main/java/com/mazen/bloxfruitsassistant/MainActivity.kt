@@ -39,6 +39,34 @@ class MainActivity : Activity() {
     private var sea = "Second Sea"
     private var fruit = "T-Rex"
 
+    private val screenshotUrls = mapOf(
+        "pirate" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-pirate-village-320x180.jpg",
+        "jungle" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-jungle-320x180.jpg",
+        "desert" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-desert-320x180.jpg",
+        "frozen" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-snow-320x180.jpg",
+        "marine" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-marine-fortress-320x180.jpg",
+        "sky" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-skylands-320x180.jpg",
+        "prison" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-prison-320x180.jpg",
+        "colosseum" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-colosseum-outside-320x180.jpg",
+        "magma" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-magma-village-320x180.jpg",
+        "underwater" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-underwater-city-320x180.jpg",
+        "fountain" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-fountain-city-1-320x180.jpg",
+        "rose" to "https://wiki-media.bloxodes.com/994732206/locations/kingdom-of-rose-c3bd3eccfd63b67b.webp",
+        "green" to "https://wiki-media.bloxodes.com/994732206/locations/green-zone-b20b68efbb565197.webp",
+        "graveyard" to "https://wiki-media.bloxodes.com/994732206/locations/graveyard-island-15e49b505cbdb192.webp",
+        "hotcold" to "https://wiki-media.bloxodes.com/994732206/locations/hot-and-cold-134f132287426e27.webp",
+        "ship" to "https://wiki-media.bloxodes.com/994732206/locations/cursed-ship-cb03b333fd6b4d2b.webp",
+        "ice" to "https://wiki-media.bloxodes.com/994732206/locations/ice-castle-5b3f0973729185c2.webp",
+        "forgotten" to "https://wiki-media.bloxodes.com/994732206/locations/forgotten-island-ac06a3ff7d012fd9.webp",
+        "port" to "https://wiki-media.bloxodes.com/994732206/locations/port-town-5a1977ae18ab675c.webp",
+        "hydra" to "https://wiki-media.bloxodes.com/994732206/locations/hydra-island-f179284a4c78ca49.webp",
+        "greattree" to "https://wiki-media.bloxodes.com/994732206/locations/great-tree-3cb8ec90a2841c44.webp",
+        "turtle" to "https://wiki-media.bloxodes.com/994732206/locations/floating-turtle-0f80533dcd562e6b.webp",
+        "haunted" to "https://wiki-media.bloxodes.com/994732206/locations/haunted-castle-6907d27c1a52dd7a.webp",
+        "treats" to "https://wiki-media.bloxodes.com/994732206/locations/sea-of-treats-304800b89a731442.webp",
+        "castle" to "https://wiki-media.bloxodes.com/994732206/locations/castle-on-the-sea-1536b0a668ddd8d6.webp"
+    )
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         loadProfile()
@@ -102,7 +130,7 @@ class MainActivity : Activity() {
         val recData = recommendation()
         val rec = card(panel, 18)
         rec.addView(label("أفضل مكان تبدأ منه حسب مستواك", 11f, green, true))
-        rec.addView(IslandArtView(this, recData.art).apply { contentDescription = "رسم تفصيلي لجزيرة " + recData.island })
+        rec.addView(islandImage(recData.art, 176).apply { contentDescription = "صورة جزيرة " + recData.island })
         rec.addView(space(10))
         rec.addView(label(recData.island, 23f, white, true))
         rec.addView(label("المهمة: " + recData.quest, 16f, cyan, true))
@@ -111,7 +139,7 @@ class MainActivity : Activity() {
         rec.addView(label(recData.detail, 13f, muted))
         rec.addView(space(8))
         rec.addView(label("📍 " + recData.direction, 12f, white, true))
-        rec.addView(label("رسم فني أصلي للمنطقة — ليس لقطة شاشة من اللعبة.", 10f, muted))
+        rec.addView(label("الصور المتاحة لقطات من اللعبة؛ والجزر التي لا تتوفر لها صورة تستخدم رسمًا توضيحيًا.", 10f, muted))
         root.addView(rec)
         root.addView(space(20))
 
@@ -227,7 +255,7 @@ class MainActivity : Activity() {
         note.addView(label("التطبيق Companion معلوماتي: لا يغيّر Roblox، ولا ينفّذ اللعب تلقائيًا، ولا يقرأ ذاكرة اللعبة. قد تتغير المهام بعد تحديثات اللعبة؛ تحقق دائمًا من لوحة المهام داخلها.", 12f, Color.rgb(231, 211, 184)))
         root.addView(note)
         root.addView(space(20))
-        root.addView(label("BLOX FRUITS ASSISTANT  •  VERSION 1.8", 10f, muted, true).apply { gravity = Gravity.CENTER })
+        root.addView(label("BLOX FRUITS ASSISTANT  •  VERSION 1.9", 10f, muted, true).apply { gravity = Gravity.CENTER })
         setContentView(scroll)
     }
 
@@ -451,37 +479,7 @@ class MainActivity : Activity() {
                     marginStart = dp(3); marginEnd = dp(3)
                 }
             }
-            val screenshotUrls = mapOf(
-                "pirate" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-pirate-village-320x180.jpg",
-                "jungle" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-jungle-320x180.jpg",
-                "desert" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-desert-320x180.jpg",
-                "frozen" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-snow-320x180.jpg",
-                "marine" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-marine-fortress-320x180.jpg",
-                "sky" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-skylands-320x180.jpg",
-                "prison" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-prison-320x180.jpg",
-                "colosseum" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-colosseum-outside-320x180.jpg",
-                "magma" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-magma-village-320x180.jpg",
-                "underwater" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-underwater-city-320x180.jpg",
-                "fountain" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-fountain-city-1-320x180.jpg"
-            )
-            val imageUrl = screenshotUrls[item.third]
-            if (imageUrl != null) {
-                val image = android.widget.ImageView(this).apply {
-                    layoutParams = LinearLayout.LayoutParams(-1, dp(100))
-                    scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
-                    setBackgroundColor(Color.rgb(8, 18, 32))
-                    contentDescription = "لقطة حقيقية من Blox Fruits: " + item.first
-                }
-                tile.addView(image)
-                Thread {
-                    try {
-                        val bitmap = android.graphics.BitmapFactory.decodeStream(java.net.URL(imageUrl).openStream())
-                        runOnUiThread { image.setImageBitmap(bitmap) }
-                    } catch (_: Exception) { runOnUiThread { image.setImageDrawable(null) } }
-                }.start()
-            } else {
-                tile.addView(IslandArtView(this, item.third, 100))
-            }
+            tile.addView(islandImage(item.third, 100))
             tile.addView(label(item.first, 12f, white, true))
             tile.addView(label("Lv. " + item.second, 10f, cyan, true))
             return tile
@@ -489,6 +487,42 @@ class MainActivity : Activity() {
         row.addView(tile(first))
         row.addView(tile(second))
         return row
+    }
+
+
+    private fun islandImage(kind: String, height: Int): View {
+        val frame = android.widget.FrameLayout(this).apply {
+            layoutParams = LinearLayout.LayoutParams(-1, dp(height))
+            setBackgroundColor(Color.rgb(8, 18, 32))
+        }
+        frame.addView(IslandArtView(this, kind, height))
+        val url = screenshotUrls[kind] ?: return frame
+        val image = android.widget.ImageView(this).apply {
+            layoutParams = android.widget.FrameLayout.LayoutParams(-1, -1)
+            scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+            contentDescription = "لقطة من اللعبة"
+        }
+        frame.addView(image)
+        Thread {
+            var connection: java.net.HttpURLConnection? = null
+            try {
+                connection = (java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply {
+                    connectTimeout = 8000
+                    readTimeout = 8000
+                    setRequestProperty("User-Agent", "Mozilla/5.0 BloxFruitsAssistant/1.9")
+                    instanceFollowRedirects = true
+                }
+                val bitmap = connection.inputStream.use {
+                    android.graphics.BitmapFactory.decodeStream(it)
+                }
+                if (bitmap != null) runOnUiThread { image.setImageBitmap(bitmap) }
+            } catch (_: Exception) {
+                runOnUiThread { image.visibility = View.GONE }
+            } finally {
+                connection?.disconnect()
+            }
+        }.start()
+        return frame
     }
 
     private fun editProfile() {
