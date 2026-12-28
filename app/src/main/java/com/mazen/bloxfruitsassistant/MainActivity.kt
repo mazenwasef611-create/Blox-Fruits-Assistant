@@ -451,7 +451,37 @@ class MainActivity : Activity() {
                     marginStart = dp(3); marginEnd = dp(3)
                 }
             }
-            tile.addView(IslandArtView(this, item.third, 100))
+            val screenshotUrls = mapOf(
+                "pirate" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-pirate-village-320x180.jpg",
+                "jungle" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-jungle-320x180.jpg",
+                "desert" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-desert-320x180.jpg",
+                "frozen" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-snow-320x180.jpg",
+                "marine" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-marine-fortress-320x180.jpg",
+                "sky" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-skylands-320x180.jpg",
+                "prison" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-prison-320x180.jpg",
+                "colosseum" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-colosseum-outside-320x180.jpg",
+                "magma" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-magma-village-320x180.jpg",
+                "underwater" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-underwater-city-320x180.jpg",
+                "fountain" to "https://www.gamezebo.com/wp-content/uploads/2026/09/blox-fruits-fountain-city-1-320x180.jpg"
+            )
+            val imageUrl = screenshotUrls[item.third]
+            if (imageUrl != null) {
+                val image = android.widget.ImageView(this).apply {
+                    layoutParams = LinearLayout.LayoutParams(-1, dp(100))
+                    scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+                    setBackgroundColor(Color.rgb(8, 18, 32))
+                    contentDescription = "لقطة حقيقية من Blox Fruits: " + item.first
+                }
+                tile.addView(image)
+                Thread {
+                    try {
+                        val bitmap = android.graphics.BitmapFactory.decodeStream(java.net.URL(imageUrl).openStream())
+                        runOnUiThread { image.setImageBitmap(bitmap) }
+                    } catch (_: Exception) { runOnUiThread { image.setImageDrawable(null) } }
+                }.start()
+            } else {
+                tile.addView(IslandArtView(this, item.third, 100))
+            }
             tile.addView(label(item.first, 12f, white, true))
             tile.addView(label("Lv. " + item.second, 10f, cyan, true))
             return tile
